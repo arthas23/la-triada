@@ -14,15 +14,24 @@ function preguntarOculto(texto) {
   });
 }
 
+const arg = (n) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a && a.slice(n.length + 3); };
 const pisar = process.argv.includes('--pisar');
-const uriDestino = process.env.MONGODB_URI_DESTINO || await preguntarOculto('Pega la dirección de MongoDB Atlas (mongodb+srv://...): ');
+// Con --host y --usuario solo se pide la contraseña:
+//   npm run migrar -- --host=cluster0.xxxx.mongodb.net --usuario=mi_usuario
+const host = arg('host'), usuario = arg('usuario');
+let uriDestino = process.env.MONGODB_URI_DESTINO;
+if (!uriDestino && host && usuario) {
+  const clave = await preguntarOculto(`Escribe la contraseña de ${usuario} (no se ve al escribir) y da Enter: `);
+  uriDestino = `mongodb+srv://${encodeURIComponent(usuario)}:${encodeURIComponent(clave)}@${host}/?retryWrites=true&w=majority`;
+}
+uriDestino ||= await preguntarOculto('Pega la dirección de MongoDB Atlas (mongodb+srv://...): ');
 if (!/^mongodb(\+srv)?:\/\//.test(uriDestino)) {
   console.error('Esa dirección no parece de MongoDB. Debe empezar con mongodb+srv://');
   process.exit(1);
 }
 
 const origen = new MongoClient(config.mongoUri);
-const destino = new MongoClient(uriDestino);
+const destino = new MongoClient(uriDestino, { serverSelectionTimeoutMS: 20000 });
 try {
   await origen.connect();
   await destino.connect();
@@ -49,7 +58,9 @@ try {
   }
   console.log(`Listo. La base "${nombreDestino}" quedó copiada en la nube.`);
 } catch (e) {
-  console.error('No se pudo copiar:', e.message.replace(/\/\/[^@]*@/, '//***@'));
+  if (/auth/i.test(e.message)) console.error('La contraseña o el usuario no son correctos. Vuelve a intentar.');
+  else if (/timed out|ENOTFOUND|Server selection/i.test(e.message)) console.error('No se pudo llegar a Atlas: revisa que el clúster esté prendido y que el acceso de red permita tu IP.');
+  else console.error('No se pudo copiar:', e.message.replace(/\/\/[^@]*@/, '//***@'));
   process.exitCode = 1;
 } finally {
   await origen.close();

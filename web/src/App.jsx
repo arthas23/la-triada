@@ -117,35 +117,66 @@ function Cabecera({ estilos }) {
 }
 
 function Pie() {
-  const s = useSitio()?.sitio || {};
-  const redes = (s.redes || []).filter((r) => r.visible);
+  const datos = useSitio();
+  const s = datos?.sitio || {};
+  const estilos = datos?.estilos || [];
+  const redes = (s.redes || []).filter((r) => r.visible && r.url);
   return (
     <footer className="pie">
-      <div className="pie-grande" aria-hidden="true">LA TRIADA</div>
+      {/* la pared del fondo de la tienda: el riel cierra la página y Bochi cuelga de él */}
+      <div className="pie-escena">
+        <div className="pie-riel" aria-hidden="true" />
+        <Link to="/" className="pie-marca" aria-label="LA TRIADA, volver al inicio">
+          <span className="pie-bochi" aria-hidden="true">
+            <svg className="pie-gancho" viewBox="0 0 40 46">
+              <path d="M20 46 V29 C20 24.5 30 22.5 30 13 C30 5.5 25.5 1.7 20 1.7 C14.5 1.7 10 5.5 10 11 C10 14 11.5 16 13.5 16.5" />
+            </svg>
+            <Mascota gesto="guino" saluda size={118} />
+          </span>
+          <span className="pie-nombre">
+            <span className="pie-nombre-grande">LA TRIADA</span>
+            <span className="pie-nombre-bajada">ropa con historia · Santa Cruz</span>
+          </span>
+        </Link>
+      </div>
+
+      <p className="pie-frase">La ropa merece <em>otra vuelta.</em></p>
+
       <div className="pie-columnas">
+        <nav aria-labelledby="pie-percheros">
+          <h2 id="pie-percheros">Los percheros</h2>
+          <ul>
+            {estilos.map((e) => (
+              <li key={e.slug}><Link to={`/estilo/${e.slug}`}><i style={{ background: e.color }} />{e.nombre}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-labelledby="pie-tienda">
+          <h2 id="pie-tienda">La tienda</h2>
+          <ul>
+            <li><Link to="/tienda">Toda la tienda</Link></li>
+            <li><Link to="/vendidas">Ya se fueron</Link></li>
+            <li><Link to="/privacidad">Aviso de privacidad</Link></li>
+          </ul>
+        </nav>
         <div>
-          <Logo />
-          <p>Ropa de segunda mano con historia. Cada prenda es única y la elegimos una por una.</p>
-        </div>
-        <div>
-          <h3>Dónde</h3>
+          <h2>Dónde</h2>
           <p>{s.direccion || 'Santa Cruz de la Sierra, Bolivia'}</p>
-          <p>{s.horario}</p>
-        </div>
-        <div>
-          <h3>Tienda</h3>
-          <p><Link to="/tienda">Toda la tienda</Link></p>
-          <p><Link to="/vendidas">Ya se fueron</Link></p>
-          <p><Link to="/privacidad">Aviso de privacidad</Link></p>
-        </div>
-        <div>
-          <h3>Redes</h3>
-          {redes.map((r) => (
-            <p key={r.red}>{r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.red} {r.usuario}</a> : `${r.red} ${r.usuario}`}</p>
-          ))}
+          {s.horario && <p>{s.horario}</p>}
+          <p className="pie-nota">Los pedidos se cierran por WhatsApp, desde tu bolsa.</p>
+          {redes.length > 0 && (
+            <ul className="pie-redes">
+              {redes.map((r) => <li key={r.red}><a href={r.url} target="_blank" rel="noopener noreferrer">{r.red}</a></li>)}
+            </ul>
+          )}
         </div>
       </div>
-      <p className="pie-legal">© {new Date().getFullYear()} LA TRIADA · Hecho en Santa Cruz de la Sierra, Bolivia · <Link to="/panel">Panel</Link></p>
+
+      <div className="pie-legal">
+        <span className="pie-puntos" aria-hidden="true"><i /><i /><i /></span>
+        <p>© {new Date().getFullYear()} LA TRIADA · Hecho en Santa Cruz de la Sierra, Bolivia</p>
+        <Link to="/panel">Panel</Link>
+      </div>
     </footer>
   );
 }

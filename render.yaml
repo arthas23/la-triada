@@ -20,3 +20,6 @@ services:
         value: "1"
       - key: RESERVA_MINUTOS
         value: "30"
+      # Código de verificación de Google Search Console (se pega en Render)
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false

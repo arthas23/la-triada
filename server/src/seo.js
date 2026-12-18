@@ -142,6 +142,8 @@ export async function paginaHtml(req) {
     `<meta property="og:url" content="${esc(canonica)}" />`,
     `<meta property="og:image" content="${esc(imagen)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    // código de Google Search Console (variable GOOGLE_SITE_VERIFICATION en Render)
+    process.env.GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_SITE_VERIFICATION)}" />` : '',
     ...datos.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`),
   ].filter(Boolean).join('\n    ');
 

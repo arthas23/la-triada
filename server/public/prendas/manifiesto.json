@@ -4,9 +4,9 @@
   "h": 1087,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4912,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.4993,
+   "ay": 0.0267
   }
  },
  "02-saco-de-tweed": {
@@ -14,9 +14,9 @@
   "h": 1085,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4821,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.5126,
+   "ay": 0.0719
   }
  },
  "03-chompa-roja-de-punto": {
@@ -24,9 +24,9 @@
   "h": 1086,
   "fondo": "#F3DADE",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5073,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.5139,
+   "ay": 0.0258
   }
  },
  "04-chompa-fucsia-cuello-alto": {
@@ -34,9 +34,9 @@
   "h": 1088,
   "fondo": "#F2DAED",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4439,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.484,
+   "ay": 0.08
   }
  },
  "05-chaqueta-escocesa-con-chiporro": {
@@ -44,7 +44,7 @@
   "h": 1091,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
+   "tipo": "barra",
    "ax": 0.5362,
    "ay": 0.0055
   }
@@ -54,9 +54,9 @@
   "h": 1091,
   "fondo": "#F2E5D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5378,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.5093,
+   "ay": 0.1054
   }
  },
  "07-vestido-marron-con-falda-estampada": {
@@ -84,9 +84,9 @@
   "h": 1077,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5404,
-   "ay": 0.0056
+   "tipo": "barra",
+   "ax": 0.52,
+   "ay": 0.0362
   }
  },
  "10-chaqueta-de-cuero-con-chiporro": {
@@ -94,9 +94,9 @@
   "h": 1086,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4942,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.5479,
+   "ay": 0.1556
   }
  },
  "11-chaqueta-de-pano-gris": {
@@ -104,9 +104,9 @@
   "h": 1087,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5241,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.4934,
+   "ay": 0.0865
   }
  },
  "12-chaqueta-de-peluche-negra": {
@@ -114,9 +114,9 @@
   "h": 1087,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5455,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.519,
+   "ay": 0.0248
   }
  },
  "13-abrigo-de-peluche-gris-perla": {
@@ -124,8 +124,8 @@
   "h": 1087,
   "fondo": "#A4B0BC",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5352,
+   "tipo": "barra",
+   "ax": 0.5493,
    "ay": 0.0055
   }
  },
@@ -134,9 +134,9 @@
   "h": 1083,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5181,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.4955,
+   "ay": 0.1274
   }
  },
  "15-enterizo-azul-marino-cruzado": {
@@ -154,9 +154,9 @@
   "h": 1091,
   "fondo": "#DBE4F3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5872,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.54,
+   "ay": 0.1036
   }
  },
  "17-polera-lila": {
@@ -164,9 +164,9 @@
   "h": 1085,
   "fondo": "#F2DAED",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4993,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.5028,
+   "ay": 0.176
   }
  },
  "18-polera-gris-playmore": {
@@ -174,9 +174,9 @@
   "h": 1091,
   "fondo": "#F2E5D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4726,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.4946,
+   "ay": 0.0568
   }
  },
  "19-polera-negra-cancun": {
@@ -184,9 +184,9 @@
   "h": 1087,
   "fondo": "#F2E5D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4682,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.5192,
+   "ay": 0.1178
   }
  },
  "20-polera-gris-jaspeada": {
@@ -204,9 +204,9 @@
   "h": 1056,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5511,
-   "ay": 0.0057
+   "tipo": "barra",
+   "ax": 0.5117,
+   "ay": 0.1354
   }
  },
  "22-polera-rick-and-morty": {
@@ -214,9 +214,9 @@
   "h": 1087,
   "fondo": "#DAE1F1",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5108,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.4756,
+   "ay": 0.1049
   }
  },
  "23-falda-short-negra-con-encaje": {
@@ -224,9 +224,9 @@
   "h": 991,
   "fondo": "#D9DEF2",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.6072,
-   "ay": 0.005
+   "tipo": "barra",
+   "ax": 0.5546,
+   "ay": 0.109
   }
  },
  "24-short-negro-con-cierres": {
@@ -332,9 +332,9 @@
   "h": 1019,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5228,
-   "ay": 0.0079
+   "tipo": "barra",
+   "ax": 0.5267,
+   "ay": 0.0294
   }
  },
  "32-short-jean-floral": {
@@ -356,9 +356,9 @@
   "h": 991,
   "fondo": "#A4B0BC",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5461,
-   "ay": 0.005
+   "tipo": "barra",
+   "ax": 0.5083,
+   "ay": 0.1736
   }
  },
  "34-short-jean-desgastado": {
@@ -380,9 +380,9 @@
   "h": 1086,
   "fondo": "#F2DADF",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5358,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.5079,
+   "ay": 0.07
   }
  },
  "36-polera-animal-print-con-tul": {
@@ -481,9 +481,9 @@
   "h": 1087,
   "fondo": "#A4B0BC",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5175,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.4939,
+   "ay": 0.0552
   }
  },
  "gemini-generated-image-1glppb1glppb1glp-1": {
@@ -491,9 +491,9 @@
   "h": 1064,
   "fondo": "#EFE3D3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4687,
-   "ay": 0.0075
+   "tipo": "barra",
+   "ax": 0.5015,
+   "ay": 0.0479
   }
  },
  "gemini-generated-image-1glppb1glppb1glp-2": {
@@ -501,9 +501,9 @@
   "h": 966,
   "fondo": "#F0E3D3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.3422,
-   "ay": 0.001
+   "tipo": "barra",
+   "ax": 0.5028,
+   "ay": 0.0663
   }
  },
  "gemini-generated-image-1glppb1glppb1glp-3": {
@@ -511,9 +511,9 @@
   "h": 951,
   "fondo": "#F0E3D3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4689,
-   "ay": 0.0137
+   "tipo": "barra",
+   "ax": 0.4711,
+   "ay": 0.0852
   }
  },
  "gemini-generated-image-1glppb1glppb1glp": {
@@ -531,9 +531,9 @@
   "h": 1079,
   "fondo": "#EFE2D2",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4969,
-   "ay": 0.0083
+   "tipo": "barra",
+   "ax": 0.5008,
+   "ay": 0.025
   }
  },
  "gemini-generated-image-e8qc5pe8qc5pe8qc": {
@@ -551,9 +551,9 @@
   "h": 1079,
   "fondo": "#EFE3D3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4011,
-   "ay": 0.0111
+   "tipo": "barra",
+   "ax": 0.4093,
+   "ay": 0.0352
   }
  },
  "gemini-generated-image-kil50kil50kil50k-1": {
@@ -561,9 +561,9 @@
   "h": 1088,
   "fondo": "#EFE3D3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4819,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.4889,
+   "ay": 0.0248
   }
  },
  "gemini-generated-image-kil50kil50kil50k-2": {
@@ -571,9 +571,9 @@
   "h": 1071,
   "fondo": "#F1E3D6",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4386,
-   "ay": 0.0271
+   "tipo": "barra",
+   "ax": 0.4906,
+   "ay": 0.0598
   }
  },
  "gemini-generated-image-kil50kil50kil50k-3": {
@@ -581,9 +581,9 @@
   "h": 1067,
   "fondo": "#EFE3D3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4925,
-   "ay": 0.0103
+   "tipo": "barra",
+   "ax": 0.5169,
+   "ay": 0.075
   }
  },
  "gemini-generated-image-kil50kil50kil50k": {
@@ -591,9 +591,9 @@
   "h": 1083,
   "fondo": "#EFE3D3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.502,
-   "ay": 0.0055
+   "tipo": "barra",
+   "ax": 0.49,
+   "ay": 0.0951
   }
  },
  "gemini-generated-image-owx1fuowx1fuowx1-1": {
@@ -601,9 +601,9 @@
   "h": 1080,
   "fondo": "#F0E2D5",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4898,
-   "ay": 0.0074
+   "tipo": "barra",
+   "ax": 0.4968,
+   "ay": 0.138
   }
  },
  "gemini-generated-image-owx1fuowx1fuowx1-2": {
@@ -611,9 +611,9 @@
   "h": 1026,
   "fondo": "#EFE3D3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.6067,
-   "ay": 0.0097
+   "tipo": "barra",
+   "ax": 0.5917,
+   "ay": 0.1335
   }
  },
  "gemini-generated-image-owx1fuowx1fuowx1": {
@@ -621,9 +621,9 @@
   "h": 997,
   "fondo": "#F0E3D3",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.596,
-   "ay": 0.009
+   "tipo": "barra",
+   "ax": 0.5711,
+   "ay": 0.0712
   }
  },
  "prenda-1": {
@@ -631,9 +631,9 @@
   "h": 1064,
   "fondo": "#EFE6D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5399,
-   "ay": 0.0056
+   "tipo": "barra",
+   "ax": 0.5186,
+   "ay": 0.0367
   }
  },
  "prenda-10": {
@@ -641,9 +641,9 @@
   "h": 891,
   "fondo": "#CED8E2",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5554,
-   "ay": 0.009
+   "tipo": "barra",
+   "ax": 0.5095,
+   "ay": 0.2435
   }
  },
  "prenda-11": {
@@ -651,9 +651,9 @@
   "h": 962,
   "fondo": "#DCCDD0",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5242,
-   "ay": 0.0062
+   "tipo": "barra",
+   "ax": 0.5107,
+   "ay": 0.2526
   }
  },
  "prenda-12": {
@@ -661,7 +661,7 @@
   "h": 1062,
   "fondo": "#F3E8E2",
   "colgado": {
-   "tipo": "gancho",
+   "tipo": "barra",
    "ax": 0.5194,
    "ay": 0.0056
   }
@@ -685,9 +685,9 @@
   "h": 1062,
   "fondo": "#F2E4D7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4886,
-   "ay": 0.0056
+   "tipo": "barra",
+   "ax": 0.5078,
+   "ay": 0.049
   }
  },
  "prenda-16": {
@@ -725,9 +725,9 @@
   "h": 1064,
   "fondo": "#E8E2EE",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5579,
-   "ay": 0.0056
+   "tipo": "barra",
+   "ax": 0.4745,
+   "ay": 0.1692
   }
  },
  "prenda-2": {
@@ -735,9 +735,9 @@
   "h": 1064,
   "fondo": "#EADDD5",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5584,
-   "ay": 0.0056
+   "tipo": "barra",
+   "ax": 0.5069,
+   "ay": 0.0724
   }
  },
  "prenda-20": {
@@ -745,9 +745,9 @@
   "h": 1064,
   "fondo": "#EDE4D5",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5411,
-   "ay": 0.0056
+   "tipo": "barra",
+   "ax": 0.5003,
+   "ay": 0.0555
   }
  },
  "prenda-21": {
@@ -755,9 +755,9 @@
   "h": 1065,
   "fondo": "#F3E4E7",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5517,
-   "ay": 0.0066
+   "tipo": "barra",
+   "ax": 0.5251,
+   "ay": 0.1005
   }
  },
  "prenda-22": {
@@ -765,9 +765,9 @@
   "h": 823,
   "fondo": "#DEE1E6",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.4843,
-   "ay": 0.0073
+   "tipo": "barra",
+   "ax": 0.4955,
+   "ay": 0.2102
   }
  },
  "prenda-23": {
@@ -789,7 +789,7 @@
   "h": 1053,
   "fondo": "#DED6E3",
   "colgado": {
-   "tipo": "gancho",
+   "tipo": "barra",
    "ax": 0.4293,
    "ay": 0.0066
   }
@@ -799,9 +799,9 @@
   "h": 1062,
   "fondo": "#F1E8D9",
   "colgado": {
-   "tipo": "gancho",
-   "ax": 0.5143,
-   "ay": 0.0056
+   "tipo": "barra",
+   "ax": 0.5135,
+   "ay": 0.0226
   }
  },
  "prenda-28": {
@@ -893,7 +893,7 @@
   "h": 1064,
   "fondo": "#F2E3E0",
   "colgado": {
-   "tipo": "gancho",
+   "tipo": "barra",
    "ax": 0.493,
    "ay": 0.0056
   }

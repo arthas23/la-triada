@@ -1,7 +1,8 @@
 """Calcula de dónde cuelga cada prenda en el perchero y lo guarda en manifiesto.json.
 
 Cada foto recortada es de uno de tres tipos (revisados a mano, ver TIPOS):
-- gancho: la foto trae el gancho completo; la prenda cuelga de la punta del gancho.
+- (antes "gancho"): quitar_ganchos.py borra el gancho propio de la foto y pasa a
+          "barra", para que todas cuelguen del mismo gancho dibujado.
 - barra:  trae la percha pero el gancho quedó fuera de la foto; la web dibuja el gancho
           y lo une a la parte más alta de la percha.
 - sin:    no trae percha (shorts, faldas, tops de tiras); la web dibuja una percha de
@@ -105,7 +106,9 @@ def colgado(slug, a):
         xs = np.where(centro[yc:yc + 3].any(0))[0] + int(W * 0.3)
         return {'tipo': 'barra', 'ax': float(xs.mean()) / W, 'ay': yc / H}
     xs = np.where(a[y0:y0 + 3].any(0))[0]
-    return {'tipo': 'gancho', 'ax': float(xs.mean()) / W, 'ay': y0 / H}
+    # el gancho propio de la foto se borró (quitar_ganchos.py): queda el cuellito de la
+    # percha y ahí empalma el gancho dibujado, igual para todas las prendas
+    return {'tipo': 'barra', 'ax': float(xs.mean()) / W, 'ay': y0 / H}
 
 
 def main():

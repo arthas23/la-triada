@@ -218,6 +218,7 @@ cambia desde **Panel → Página y redes**.
 | `npm run preview` | `web/` | Sirve el build para revisarlo |
 | `python tools/recortar.py` | raíz | Recorta las fotos de origen y genera los WebP |
 | `python tools/manifiesto.py <fichas> server/public/prendas` | raíz | Genera las miniaturas y `manifiesto.json` |
+| `python tools/quitar_ganchos.py server/public/prendas` | raíz | Borra el gancho propio de cada foto para que todas cuelguen del mismo gancho dibujado |
 | `python tools/ganchos.py server/public/prendas` | raíz | Calcula de dónde cuelga cada prenda (gancho, percha sin gancho o pinzas) |
 
 ## Estado del Core API

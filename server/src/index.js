@@ -7,6 +7,7 @@ import { login, logout, requiereSesion, yo } from './auth.js';
 import publicas from './rutas-publicas.js';
 import adminRutas from './rutas-admin.js';
 import { tareasPeriodicas } from './pedidos.js';
+import seo, { paginaHtml } from './seo.js';
 
 await conectar();
 
@@ -84,7 +85,13 @@ app.get('/prendas/:archivo', async (req, res, next) => {
 
 if (fs.existsSync(config.dirWeb)) {
   app.use(express.static(config.dirWeb, { maxAge: '1h', index: false }));
-  app.get('/{*ruta}', (_req, res) => res.sendFile(path.join(config.dirWeb, 'index.html')));
+  app.use(seo);
+  app.get('/{*ruta}', async (req, res, next) => {
+    try {
+      const [estado, html] = await paginaHtml(req);
+      res.status(estado).type('html').set('Cache-Control', 'no-cache').send(html);
+    } catch (e) { next(e); }
+  });
 }
 
 app.use((err, _req, res, _next) => {

@@ -7,13 +7,19 @@ import crypto from 'node:crypto';
 import { conectar, col } from './db.js';
 import { config, RAIZ } from './config.js';
 import { hashClave } from './auth.js';
-import { ESTILOS, TIPOS, PRENDAS, EXTRAS } from './catalogo.js';
+import { ESTILOS, TIPOS, PRENDAS } from './catalogo.js';
 import { slugify } from './util.js';
 
 const reset = process.argv.includes('--reset');
 await conectar();
 
 const man = JSON.parse(fs.readFileSync(path.join(config.dirFotos, 'manifiesto.json'), 'utf8'));
+// ?v= cambia cuando cambia el archivo: así el navegador no muestra una foto vieja de su caché.
+const foto = (nombre) => {
+  const ruta = path.join(config.dirFotos, nombre);
+  const v = fs.existsSync(ruta) ? Math.floor(fs.statSync(ruta).mtimeMs / 1000).toString(36) : '1';
+  return `/prendas/${nombre}?v=${v}`;
+};
 
 if (reset) {
   for (const c of ['products', 'styles', 'garment_types', 'counters']) await col(c).deleteMany({});
@@ -65,11 +71,12 @@ for (const [archivo, titulo, marca, talla, tipo, estilo, precio] of PRENDAS) {
     medidas_cm: {},
     estilo, tipo,
     imagenes: {
-      colgada: `/prendas/${s}.webp`,
-      colgada_sm: `/prendas/${s}-sm.webp`,
-      ficha: `/prendas/${s}-ficha.webp`,
+      colgada: foto(`${s}.webp`),
+      colgada_sm: foto(`${s}-sm.webp`),
+      ficha: foto(`${s}-ficha.webp`),
       fotos: [],
       ancho: m.w, alto: m.h,
+      colgado: m.colgado || null,
     },
     color_fondo: m.fondo,
     archivo_origen: archivo,
@@ -87,31 +94,23 @@ for (const [archivo, titulo, marca, talla, tipo, estilo, precio] of PRENDAS) {
   });
 }
 
-for (const x of EXTRAS) {
-  n++;
-  const fotos = x.fotos.map((f) => slugify(path.parse(f).name));
-  const m = man[fotos[0]] || { w: 1, h: 1 };
-  await insertar({
-    sku: `TRI-${String(n).padStart(4, '0')}`,
-    slug: slugify(x.titulo),
-    titulo: x.titulo, marca: x.marca, precio: x.precio, costo: null,
-    descripcion: `${x.titulo}, marca ${x.marca} según su etiqueta. Incluye su tarjeta de cuidado. De segunda mano y revisada en Santa Cruz.`,
-    talla_etiqueta: x.talla, condicion: null, medidas_cm: {},
-    estilo: x.estilo, tipo: x.tipo,
-    imagenes: {
-      colgada: null,
-      colgada_sm: `/prendas/${fotos[0]}-sm.webp`,
-      ficha: `/prendas/${fotos[0]}.webp`,
-      fotos: fotos.map((f) => `/prendas/${f}.webp`),
-      ancho: m.w, alto: m.h,
+// Fotos y forma de colgar al día en las prendas que ya estaban (por si se recortaron de nuevo).
+for (const [archivo] of PRENDAS) {
+  const s = slugify(path.parse(archivo).name);
+  const m = man[s];
+  if (!m) continue;
+  await col('products').updateOne(
+    { archivo_origen: archivo },
+    {
+      $set: {
+        'imagenes.colgada': foto(`${s}.webp`), 'imagenes.colgada_sm': foto(`${s}-sm.webp`),
+        'imagenes.ficha': foto(`${s}-ficha.webp`),
+        'imagenes.ancho': m.w, 'imagenes.alto': m.h, 'imagenes.colgado': m.colgado || null,
+      },
     },
-    color_fondo: '#EDE6DC',
-    estado_stock: 'disponible', estado_publicacion: 'publicada', publicar_en: null,
-    fecha_publicacion: ahora, fecha_venta: null, reservado_hasta: null, reservado_orden: null,
-    destacado: { desde: ahora, hasta: new Date(ahora.getTime() + 60 * 864e5), orden: 0 },
-    orden: n, createdAt: ahora, updatedAt: ahora,
-  });
+  );
 }
+
 await col('counters').updateOne({ _id: 'sku' }, { $max: { valor: n } }, { upsert: true });
 
 await col('site_content').updateOne(

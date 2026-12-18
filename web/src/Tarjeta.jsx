@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { bs, evento } from './api.js';
+import Colgado from './Colgado.jsx';
 
 /** Tarjeta de prenda: cuelga de un ganchito y se mece al pasar el mouse. */
 export default function Tarjeta({ p, posicion, lista, vendida = false }) {
@@ -8,9 +9,9 @@ export default function Tarjeta({ p, posicion, lista, vendida = false }) {
   const contenido = (
     <>
       <span className={`tarjeta-foto ${colgada ? '' : 'foto-plana'}`} style={{ '--fondo': p.color_fondo || '#EFE6DA' }}>
-        <span className="tarjeta-colgante">
-          <img src={img} alt={p.titulo} loading="lazy" decoding="async" width={p.imagenes?.ancho} height={p.imagenes?.alto} />
-        </span>
+        {colgada
+          ? <Colgado p={p} alt={p.titulo} sizes="(max-width: 700px) 45vw, 260px" />
+          : <img src={img} alt={p.titulo} loading="lazy" decoding="async" />}
         {p.estado_stock === 'reservada' && <span className="sello">Reservada</span>}
         {vendida && <span className="sello sello-vendida">Vendida</span>}
       </span>

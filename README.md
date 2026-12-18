@@ -5,7 +5,7 @@ Tienda en línea de ropa de segunda mano de Santa Cruz de la Sierra, Bolivia. Ca
 el pedido por WhatsApp. La tienda administra inventario, pedidos y la portada desde un panel con roles.
 
 Este repositorio reúne la **tienda web** (React), el **Core API** (Express 5) y la **base de datos**
-(MongoDB local), junto con las fotos ya recortadas de las 84 prendas y los scripts que las prepararon.
+(MongoDB local), junto con las fotos ya recortadas de las 83 prendas y los scripts que las prepararon.
 
 ## Contenido
 
@@ -151,7 +151,7 @@ propia base, `la_triada`, y no toca otras bases de la misma instancia.
 
 ### Base de datos
 
-El seed crea los índices, carga los cinco percheros, los 16 tipos de prenda, las 84 prendas, el
+El seed crea los índices, carga los cinco percheros, los 16 tipos de prenda, las 83 prendas, el
 contenido del sitio (WhatsApp, textos y redes) y el primer administrador:
 
 ```bash
@@ -217,7 +217,8 @@ cambia desde **Panel → Página y redes**.
 | `npm run build` | `web/` | Build de producción en `web/dist` |
 | `npm run preview` | `web/` | Sirve el build para revisarlo |
 | `python tools/recortar.py` | raíz | Recorta las fotos de origen y genera los WebP |
-| `python tools/manifiesto.py` | raíz | Genera las miniaturas y `manifiesto.json` |
+| `python tools/manifiesto.py <fichas> server/public/prendas` | raíz | Genera las miniaturas y `manifiesto.json` |
+| `python tools/ganchos.py server/public/prendas` | raíz | Calcula de dónde cuelga cada prenda (gancho, percha sin gancho o pinzas) |
 
 ## Estado del Core API
 
@@ -276,7 +277,7 @@ documentos de finanzas, importación CSV y recuperación de contraseña por corr
 │   │   ├── pedidos.js        Reservas, estados, WhatsApp y liberación de vencidas
 │   │   ├── rutas-publicas.js API de la tienda
 │   │   ├── rutas-admin.js    API del panel
-│   │   ├── catalogo.js       Percheros, tipos y las 84 prendas iniciales
+│   │   ├── catalogo.js       Percheros, tipos y las 83 prendas iniciales
 │   │   └── seed.js           Carga inicial y primer administrador
 │   ├── public/prendas/       Fotos recortadas (WebP) y manifiesto.json
 │   └── .env.example          Plantilla de variables
@@ -285,6 +286,7 @@ documentos de finanzas, importación CSV y recuperación de contraseña por corr
 │   └── src/
 │       ├── marca.jsx         Logo y mascota Bochi en SVG
 │       ├── Perchero.jsx      Perchero animado
+│       ├── Colgado.jsx       Prenda colgada del riel: gancho, percha o pinzas
 │       ├── Bolsa.jsx         Bolsa y pedido por WhatsApp
 │       ├── paginas/          Inicio, Tienda, Prenda, PedidoListo, Vendidas, Privacidad
 │       ├── panel/            Resumen, Inventario, Pedidos, Página y redes
@@ -294,7 +296,7 @@ documentos de finanzas, importación CSV y recuperación de contraseña por corr
 
 ## Datos semilla
 
-- `server/src/catalogo.js`: 83 prendas de las fotos de origen más una cartera, con título, marca,
+- `server/src/catalogo.js`: 83 prendas de las fotos de origen, con título, marca,
   talla, tipo, perchero y precio en bolivianos. **Los precios son provisionales**; la condición y las
   medidas se completan desde el panel.
 - El sitio arranca con el WhatsApp de la tienda, los textos de la portada y las redes (Instagram,
@@ -313,7 +315,20 @@ Las fotos de origen son tarjetas con la prenda sobre un fondo de color liso. `to
 
 `tools/manifiesto.py` genera las miniaturas que falten y `server/public/prendas/manifiesto.json`
 (medidas y color de fondo de cada foto), que la portada usa para cambiar el color del fondo según
-la prenda. Desde el panel, **Inventario → Foto** sube una imagen y corre el mismo recorte en el servidor.
+la prenda.
+
+**Cómo cuelga cada prenda.** No todas las fotos traen la percha entera, así que `tools/ganchos.py`
+guarda en el manifiesto de dónde cuelga cada una (revisado a mano, foto por foto):
+
+| Tipo | Fotos | Qué hace la web |
+|---|---|---|
+| `gancho` | 48 | La foto trae su gancho: la punta va al riel |
+| `barra` | 17 | La percha quedó sin gancho (o es una polera sin percha): se dibuja el gancho y su cuello baja hasta la percha o el cuello de la prenda; si la foto cortó la cima, también se completan los brazos |
+| `sin` | 18 | Shorts, faldas y tops de tiras: se dibuja una percha con dos pinzas que muerden el borde |
+
+La prenda se balancea desde el punto donde toca el riel. `Colgado.jsx` lo resuelve igual en el
+perchero, las tarjetas, la ficha y las cartas de los percheros. Al cargar, el seed pone `?v=` en
+cada foto para que el navegador no muestre una versión vieja de su caché. Desde el panel, **Inventario → Foto** sube una imagen y corre el mismo recorte en el servidor.
 
 ## Pruebas
 

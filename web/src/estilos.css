@@ -115,7 +115,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .filtro-perchero button small { opacity: .65; font-weight: 500; margin-left: 4px; }
 .filtro-perchero button[aria-pressed='true'] { background: var(--tinta); color: var(--papel); }
 
-.perchero { --paso: 250px; --ancho-p: 340px; --alto-p: 480px; position: relative; height: calc(var(--alto-p) + 110px); margin-top: 10px; user-select: none; overflow-x: clip; }
+.perchero { --paso: 250px; --ancho-p: 340px; --alto-p: 480px; --enganche: 7px; position: relative; height: calc(var(--alto-p) + 110px); margin-top: 10px; user-select: none; overflow-x: clip; }
 .riel { position: absolute; top: 44px; left: 3%; right: 3%; height: 12px; border-radius: 6px; z-index: 3;
   background: linear-gradient(180deg, #fbfbfb 0%, #c9c9c9 35%, #8e8e8e 60%, #d8d8d8 100%);
   box-shadow: 0 6px 10px -4px rgba(0, 0, 0, .35); }
@@ -132,8 +132,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .pista[data-arrastrando] .percha { transition: none; }
 .percha-boton { all: unset; display: block; width: 100%; cursor: pointer; position: relative; }
 .percha-boton:focus-visible { outline: 3px solid var(--tajibo); outline-offset: 6px; border-radius: 12px; }
-.percha-colgante { display: block; transform-origin: 50% 0; }
-.percha-colgante img { width: 100%; height: var(--alto-p); object-fit: contain; object-position: 50% 0; pointer-events: none; }
+.percha-boton { height: var(--alto-p); }
+/* el recuadro de la prenda empieza justo sobre el riel: la punta del gancho lo abraza */
+.percha-boton .colgado { position: absolute; top: var(--enganche); left: 0; right: 0; height: calc(var(--alto-p) - var(--enganche)); }
 .percha-vacia { display: block; height: var(--alto-p); }
 .sello { position: absolute; top: 36%; left: 50%; transform: translateX(-50%) rotate(-8deg); padding: 6px 14px; border: 3px solid var(--tajibo-osc); color: var(--tajibo-osc); background: rgba(255, 253, 248, .9); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; border-radius: 8px; }
 .sello-vendida { border-color: var(--tinta); color: var(--tinta); }
@@ -174,30 +175,66 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 }
 .estilo-carta:hover { transform: translateY(-6px) rotate(-.6deg); }
 .estilo-num { font-family: var(--display); font-size: 15px; opacity: .8; }
-.estilo-mini-riel { position: relative; display: flex; justify-content: center; margin: 14px -6px 0; padding-top: 6px; border-top: 4px solid rgba(255, 255, 255, .55); height: 150px; }
-.estilo-mini-riel img { width: 33%; height: 140px; object-fit: contain; object-position: top; margin: -10px -8px 0; transform-origin: top; transition: transform .6s var(--curva); }
-.estilo-carta:hover .estilo-mini-riel img:nth-child(1) { transform: rotate(5deg); }
-.estilo-carta:hover .estilo-mini-riel img:nth-child(3) { transform: rotate(-5deg); }
+.estilo-mini-riel { position: relative; display: flex; justify-content: center; margin: 14px -6px 0; border-top: 4px solid rgba(255, 255, 255, .55); height: 150px; }
+.estilo-mini-riel .colgado { flex: 1; height: 150px; margin: -6px -10px 0; }
+.estilo-mini-riel .colgado-mueve { transition: transform .6s var(--curva); }
+.estilo-carta:hover .estilo-mini-riel .colgado:nth-child(1) .colgado-mueve { transform: rotate(6deg); }
+.estilo-carta:hover .estilo-mini-riel .colgado:nth-child(3) .colgado-mueve { transform: rotate(-6deg); }
 .estilo-nombre { font-family: var(--display); font-weight: 700; font-size: 38px; margin-top: auto; line-height: 1; }
 .estilo-bajada { font-size: 15px; opacity: .9; margin-top: 6px; }
 .estilo-cuenta { margin-top: 14px; font-weight: 700; font-size: 14px; }
+
+/* ============ prenda colgada (Colgado.jsx) ============ */
+/* (0, 0) del recuadro = donde la prenda toca el riel. Todo se mide en unidades del contenedor. */
+.colgado { display: block; position: relative; container-type: size; pointer-events: none; }
+.colgado-mueve {
+  --u: calc(100cqh / 480 * 1.35); /* tamaño de la percha dibujada */
+  --gap: 0px;
+  --h: min(calc(100cqh - var(--gap)), calc(100cqw * .96 / var(--ar)));
+  --w: calc(var(--h) * var(--ar));
+  position: absolute; inset: 0; transform-origin: 50% 0; color: #2a2624;
+}
+.colgado[data-tipo='barra'] .colgado-mueve { --gap: calc(43 * var(--u)); }
+.colgado[data-tipo='sin'] .colgado-mueve { --gap: calc(64 * var(--u)); }
+.colgado-mueve img, .colgado-capa {
+  position: absolute; max-width: none; width: var(--w); height: var(--h);
+  left: calc(50% - var(--ax) * var(--w)); top: calc(var(--gap) - var(--ay) * var(--h));
+}
+.colgado-capa { z-index: 1; overflow: visible; }
+.colgado-gancho { position: absolute; z-index: 2; left: calc(50% - 20 * var(--u)); top: calc(-1.5 * var(--u)); width: calc(40 * var(--u)); height: calc(46 * var(--u)); overflow: visible; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+.colgado-barra {
+  position: absolute; z-index: 2; top: calc(40 * var(--u)); height: calc(7 * var(--u)); border-radius: calc(4 * var(--u));
+  left: calc(50% + (var(--c0) - var(--ax)) * var(--w) - 9 * var(--u));
+  width: calc((var(--c1) - var(--c0)) * var(--w) + 18 * var(--u));
+  background: linear-gradient(#4a4440, #231f1d); box-shadow: 0 2px 3px rgba(0, 0, 0, .25);
+}
+/* pinza: baja de la barra y muerde el borde de la prenda */
+.colgado-pinza {
+  position: absolute; z-index: 3; width: calc(12 * var(--u));
+  left: calc(50% + (var(--cx) - var(--ax)) * var(--w) - 6 * var(--u));
+  top: calc(44 * var(--u));
+  height: calc(var(--gap) + (var(--cy) - var(--ay)) * var(--h) - 44 * var(--u) + 11 * var(--u));
+  border-radius: calc(2 * var(--u)) calc(2 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u));
+  background: linear-gradient(90deg, #3b3532, #1c1917 55%, #34302d); box-shadow: 0 2px 3px rgba(0, 0, 0, .3);
+}
+.colgado-pinza::after { /* resorte metálico */
+  content: ''; position: absolute; left: 18%; right: 18%; bottom: calc(9 * var(--u)); height: calc(4 * var(--u));
+  border-radius: 2px; background: linear-gradient(#f4f4f4, #9a9a9a);
+}
 
 /* ============ tarjetas ============ */
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 44vw), 1fr)); gap: clamp(12px, 2vw, 24px); }
 .tarjeta { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
 .tarjeta-foto {
   position: relative; aspect-ratio: 4 / 5; border-radius: var(--radio); background: var(--fondo); overflow: hidden;
-  display: flex; justify-content: center; padding: 22px 8% 0;
 }
-.tarjeta-foto::before { content: ''; position: absolute; top: 14px; left: 18%; right: 18%; height: 5px; border-radius: 3px; background: linear-gradient(#fff, #a8a8a8); opacity: .9; }
-.tarjeta-colgante { display: block; width: 100%; transform-origin: 50% 0; transition: transform .8s var(--curva); }
-.tarjeta-colgante img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; object-position: top; }
-.tarjeta:hover .tarjeta-colgante { animation: mece 1.4s ease-out; }
+.tarjeta-foto::before { content: ''; position: absolute; z-index: 0; top: 14px; left: 12%; right: 12%; height: 6px; border-radius: 3px; background: linear-gradient(#fff, #a8a8a8 60%, #d6d6d6); box-shadow: 0 3px 5px -2px rgba(0, 0, 0, .3); }
+.tarjeta-foto .colgado { position: absolute; z-index: 1; top: 12px; left: 8%; right: 8%; bottom: 4px; }
+.tarjeta:hover .colgado-mueve { animation: mece 1.4s ease-out; }
 @keyframes mece { 20% { transform: rotate(5deg); } 45% { transform: rotate(-3deg); } 70% { transform: rotate(1.5deg); } 100% { transform: rotate(0); } }
 .foto-plana { padding: 0; }
 .foto-plana::before { display: none; }
-.foto-plana .tarjeta-colgante img { object-fit: cover; height: 100%; }
-.foto-plana .tarjeta-colgante { height: 100%; }
+.foto-plana > img { width: 100%; height: 100%; object-fit: cover; }
 .tarjeta-info { display: grid; gap: 2px; padding: 12px 4px 0; }
 .tarjeta-titulo { font-weight: 650; line-height: 1.25; }
 .tarjeta-meta { font-size: 14px; color: var(--gris); }
@@ -285,11 +322,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .ficha { max-width: var(--ancho); margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: start; }
 .ficha-galeria { position: sticky; top: 90px; }
 .ficha-foto { position: relative; aspect-ratio: 4 / 5; border-radius: 26px; background: var(--fondo); overflow: hidden; display: flex; justify-content: center; }
-.ficha-foto.colgada { padding: 42px 10% 0; }
+.ficha-foto.colgada .colgado { position: absolute; top: 27px; left: 10%; right: 10%; bottom: 10px; }
 .ficha-foto.ficha img, .ficha-foto.foto img { width: 100%; height: 100%; object-fit: cover; }
-.ficha-riel { position: absolute; top: 30px; left: 10%; right: 10%; height: 10px; border-radius: 5px; background: linear-gradient(#fbfbfb, #8e8e8e 60%, #d8d8d8); box-shadow: 0 5px 8px -4px rgba(0, 0, 0, .35); }
-.ficha-colgante { display: block; width: 100%; transform-origin: 50% 0; position: relative; }
-.ficha-colgante img { width: 100%; max-height: 100%; object-fit: contain; object-position: top; }
+.ficha-riel { position: absolute; z-index: 0; top: 30px; left: 10%; right: 10%; height: 10px; border-radius: 5px; background: linear-gradient(#fbfbfb, #8e8e8e 60%, #d8d8d8); box-shadow: 0 5px 8px -4px rgba(0, 0, 0, .35); }
 .ficha-miniaturas { display: flex; gap: 10px; margin-top: 12px; }
 .ficha-miniaturas button { width: 76px; height: 92px; padding: 4px; border-radius: 12px; border: 2px solid transparent; background: var(--fondo); cursor: pointer; overflow: hidden; }
 .ficha-miniaturas button[aria-pressed='true'] { border-color: var(--tinta); }
@@ -398,7 +433,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
   body { font-size: 16px; }
   .logo-bajada { display: none; }
   .boton-bolsa span:not(.globo) { display: none; }
-  .perchero { --paso: 58vw; --ancho-p: 68vw; --alto-p: 380px; height: auto; padding-bottom: 20px; }
+  .perchero { --paso: 58vw; --ancho-p: 68vw; --alto-p: 380px; --enganche: 3px; height: auto; padding-bottom: 20px; }
   .pista { position: relative; inset: auto; height: calc(var(--alto-p) + 10px); margin-top: 34px; }
   .riel { top: 40px; }
   .flecha { width: 46px; height: 46px; font-size: 28px; top: calc(40px + var(--alto-p) / 2); }

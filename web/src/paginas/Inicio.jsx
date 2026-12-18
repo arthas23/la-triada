@@ -4,6 +4,7 @@ import { api, bs, evento } from '../api.js';
 import { useSitio } from '../App.jsx';
 import { Mascota, Simbolo } from '../marca.jsx';
 import Perchero from '../Perchero.jsx';
+import Colgado from '../Colgado.jsx';
 import Tarjeta from '../Tarjeta.jsx';
 
 export default function Inicio() {
@@ -65,7 +66,7 @@ export default function Inicio() {
               <Link key={e.slug} to={`/estilo/${e.slug}`} className="estilo-carta" style={{ '--c': e.color }}>
                 <span className="estilo-num">0{k + 1}</span>
                 <span className="estilo-mini-riel" aria-hidden="true">
-                  {tres.map((p) => <img key={p._id} src={p.imagenes.colgada_sm} alt="" loading="lazy" width="80" height="100" />)}
+                  {tres.map((p) => <Colgado key={p._id} p={p} sizes="120px" />)}
                 </span>
                 <span className="estilo-nombre">{e.nombre}</span>
                 <span className="estilo-bajada">{e.bajada}</span>

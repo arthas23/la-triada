@@ -142,21 +142,3 @@ export const PRENDAS = [
   ['Prenda 8.jpg', 'Enterizo halter con estampado de ondas', RA, 'M', 'enterizo', 'tropico', 110],
   ['Prenda 9.jpg', 'Crop top con tirantes de brillos', RA, 'G', 'top', 'noche', 70],
 ];
-
-// Fotos sueltas (sin ficha): la cartera.
-export const EXTRAS = [
-  {
-    titulo: 'Cartera marrón tipo baúl',
-    marca: 'Michael Kors',
-    talla: 'Única',
-    tipo: 'cartera',
-    estilo: 'clasica',
-    precio: 450,
-    fotos: [
-      'IMG_20261205_164227_982.jpg',
-      'IMG_20261205_164131_124.jpg',
-      'IMG_20261205_164140_915.jpg',
-      'IMG_20261205_165137_952.jpg',
-    ],
-  },
-];

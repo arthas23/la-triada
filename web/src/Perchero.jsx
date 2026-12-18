@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { bs, evento } from './api.js';
 import { useBolsa } from './bolsa-estado.jsx';
+import Colgado from './Colgado.jsx';
 
 const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -34,7 +35,9 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
   const toque = useRef(null);
   const { agregar, tiene } = useBolsa();
   const total = productos.length;
-  const actual = productos[i];
+  // si la lista se achica (otro filtro), el índice viejo puede quedar fuera hasta que se reinicie
+  const pos = Math.min(i, Math.max(total - 1, 0));
+  const actual = productos[pos];
 
   const firma = productos.map((p) => p._id).join(',');
   useEffect(() => { setI(0); }, [firma]);
@@ -43,16 +46,16 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
   const ir = useCallback((n) => {
     if (!total) return;
     const destino = (n + total) % total;
-    const dir = destino > i || (i === total - 1 && destino === 0) ? -1 : 1;
+    const dir = destino > pos || (pos === total - 1 && destino === 0) ? -1 : 1;
     perchas.current.forEach((el, k) => {
       if (el && Math.abs(k - destino) <= 3) balancear(el, dir, k === destino ? 0.7 : 1);
     });
     setI(destino);
-  }, [i, total]);
+  }, [pos, total]);
 
   const tecla = (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); ir(i + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); ir(i - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); ir(pos + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); ir(pos - 1); }
   };
 
   // arrastre con dedo o mouse
@@ -72,7 +75,7 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
     const paso = window.innerWidth <= 700 ? window.innerWidth * 0.58 : 250;
     const saltos = Math.round(-dx / (paso * 0.7));
     setArrastre(0);
-    if (saltos) ir(i + saltos);
+    if (saltos) ir(pos + saltos);
     setTimeout(() => { toque.current = null; }, 0);
   };
 
@@ -89,7 +92,7 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
       <div
         className="pista"
         ref={pista}
-        style={{ '--i': i, '--drag': `${arrastre}px` }}
+        style={{ '--i': pos, '--drag': `${arrastre}px` }}
         data-arrastrando={arrastre !== 0 || undefined}
         onPointerDown={bajar}
         onPointerMove={mover}
@@ -99,7 +102,7 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
       >
         {productos.map((p, k) => {
           // perchero circular: la distancia más corta, a la izquierda o a la derecha
-          let d = k - i;
+          let d = k - pos;
           if (total > 6) d = ((d + Math.floor(total / 2)) % total + total) % total - Math.floor(total / 2);
           const cerca = Math.abs(d) <= 4;
           return (
@@ -121,21 +124,15 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
                 }}
                 onMouseEnter={() => d !== 0 && balancear(perchas.current[k], d > 0 ? -1 : 1, 0.35)}
               >
-                <span className="percha-colgante" ref={(el) => { perchas.current[k] = el; }}>
-                  {cerca ? (
-                    <img
-                      src={p.imagenes.colgada_sm}
-                      srcSet={`${p.imagenes.colgada_sm} 420w, ${p.imagenes.colgada} 900w`}
-                      sizes="(max-width: 700px) 70vw, 380px"
-                      width={p.imagenes.ancho}
-                      height={p.imagenes.alto}
-                      alt={d === 0 ? p.titulo : ''}
-                      draggable="false"
-                      loading={Math.abs(d) <= 2 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  ) : <span className="percha-vacia" />}
-                </span>
+                {cerca ? (
+                  <Colgado
+                    p={p}
+                    ref={(el) => { perchas.current[k] = el; }}
+                    alt={d === 0 ? p.titulo : ''}
+                    carga={Math.abs(d) <= 2 ? 'eager' : 'lazy'}
+                    sizes="(max-width: 700px) 70vw, 380px"
+                  />
+                ) : <span className="percha-vacia" />}
                 {p.estado_stock === 'reservada' && <span className="sello">Reservada</span>}
               </button>
             </div>
@@ -143,8 +140,8 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
         })}
       </div>
 
-      <button type="button" className="flecha izq" onClick={() => ir(i - 1)} aria-label="Prenda anterior">‹</button>
-      <button type="button" className="flecha der" onClick={() => ir(i + 1)} aria-label="Prenda siguiente">›</button>
+      <button type="button" className="flecha izq" onClick={() => ir(pos - 1)} aria-label="Prenda anterior">‹</button>
+      <button type="button" className="flecha der" onClick={() => ir(pos + 1)} aria-label="Prenda siguiente">›</button>
 
       <div className="etiqueta-precio" aria-live="polite">
         <div className="etiqueta-hilo" aria-hidden="true" />
@@ -158,7 +155,7 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
           <Link
             className="boton boton-borde"
             to={`/prenda/${actual.slug}`}
-            onClick={() => evento('select_item', { id: actual._id, lista: etiqueta, posicion: i })}
+            onClick={() => evento('select_item', { id: actual._id, lista: etiqueta, posicion: pos })}
           >Ver detalles</Link>
           <button
             type="button"
@@ -169,7 +166,7 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
             {tiene(actual._id) ? 'Ya está en tu bolsa' : actual.estado_stock === 'disponible' ? 'Llevar a la bolsa' : 'Reservada'}
           </button>
         </div>
-        <p className="etiqueta-contador">{String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</p>
+        <p className="etiqueta-contador">{String(pos + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</p>
       </div>
     </section>
   );

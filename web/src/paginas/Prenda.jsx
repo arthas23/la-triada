@@ -5,6 +5,7 @@ import { useSitio } from '../App.jsx';
 import { useBolsa } from '../bolsa-estado.jsx';
 import { Mascota } from '../marca.jsx';
 import Tarjeta from '../Tarjeta.jsx';
+import Colgado from '../Colgado.jsx';
 
 export default function Prenda() {
   const { slug } = useParams();
@@ -74,9 +75,7 @@ export default function Prenda() {
             {actual.tipo === 'colgada' ? (
               <>
                 <span className="ficha-riel" aria-hidden="true" />
-                <span className="ficha-colgante" ref={colgante}>
-                  <img src={actual.src} alt={actual.alt} width={p.imagenes.ancho} height={p.imagenes.alto} />
-                </span>
+                <Colgado p={p} ref={colgante} grande alt={actual.alt} carga="eager" />
               </>
             ) : <img src={actual.src} alt={actual.alt} />}
           </div>

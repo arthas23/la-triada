@@ -23,6 +23,22 @@ export default function App() {
   useEffect(() => { guardarUtm(); }, []);
   useEffect(() => { api('/sitio').then(setSitio).catch(() => setSitio({ sitio: {}, estilos: [], tipos: [] })); }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  // un título por página (la ficha de cada prenda pone el suyo al cargar)
+  useEffect(() => {
+    const ruta = loc.pathname;
+    if (ruta.startsWith('/prenda/')) return;
+    const estilo = ruta.startsWith('/estilo/') && sitio?.estilos?.find((e) => ruta === `/estilo/${e.slug}`);
+    const nombre = ruta === '/' ? null
+      : ruta === '/tienda' ? 'Toda la tienda'
+      : estilo ? `Perchero ${estilo.nombre}`
+      : ruta.startsWith('/estilo/') ? 'Perchero'
+      : ruta === '/vendidas' ? 'Ya se fueron'
+      : ruta === '/privacidad' ? 'Aviso de privacidad'
+      : ruta.startsWith('/pedido/') ? 'Tu pedido'
+      : ruta.startsWith('/panel') ? 'Panel'
+      : 'Página no encontrada';
+    document.title = nombre ? `${nombre} · LA TRIADA` : 'LA TRIADA · Ropa con historia · Santa Cruz';
+  }, [loc.pathname, sitio]);
 
   if (loc.pathname.startsWith('/panel')) {
     return (

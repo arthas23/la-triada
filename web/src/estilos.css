@@ -11,7 +11,7 @@
   --tajibo: #E0457B;      /* tajibo rosado */
   --tajibo-osc: #B8325E;
   --tajibo-am: #F3B61F;   /* tajibo amarillo */
-  --whatsapp: #128C4A;
+  --whatsapp: #0F7A40;
   --display: 'Fraunces', 'Georgia', serif;
   --ui: 'Bricolage Grotesque', system-ui, sans-serif;
   --radio: 18px;
@@ -35,7 +35,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .saltar { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--tinta); color: var(--papel); padding: 10px 16px; border-radius: 10px; }
 .saltar:focus { top: 12px; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .percha .colgado { animation: none; }
+  .percha { transition-duration: .2s !important; } *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
 
 /* ============ botones ============ */
 .boton {
@@ -97,14 +99,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 /* ============ portada + perchero ============ */
 .portada {
   position: relative; background: var(--tono, var(--papel-2)); transition: background-color 1s ease;
-  padding: clamp(28px, 5vw, 56px) 0 0; overflow: clip; isolation: isolate;
+  padding: clamp(20px, 3vw, 36px) 0 0; overflow: clip; isolation: isolate;
 }
 .portada::after { /* textura suave de papel */
   content: ''; position: absolute; inset: 0; z-index: -1; opacity: .35; pointer-events: none;
   background-image: radial-gradient(rgba(30, 27, 24, .08) 1px, transparent 1px); background-size: 18px 18px;
 }
 .portada-texto { max-width: var(--ancho); margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
-.portada h1 { font-size: clamp(44px, 8.2vw, 124px); font-weight: 700; max-width: 12ch; font-variation-settings: 'SOFT' 100, 'opsz' 144; }
+.portada h1 { font-size: clamp(44px, 6.4vw, 96px); font-weight: 700; max-width: 12ch; font-variation-settings: 'SOFT' 100, 'opsz' 144; }
 .portada-bajada { max-width: 46ch; font-size: clamp(17px, 1.6vw, 20px); color: var(--tinta-2); margin: 18px 0 0; }
 .portada-mascota { position: absolute; left: clamp(8px, 3vw, 40px); bottom: -14px; z-index: 5; pointer-events: none; }
 .filtro-perchero { display: flex; gap: 8px; overflow-x: auto; padding: 22px clamp(16px, 4vw, 48px) 8px; max-width: var(--ancho); margin: 0 auto; scrollbar-width: none; }
@@ -115,20 +117,43 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .filtro-perchero button small { opacity: .65; font-weight: 500; margin-left: 4px; }
 .filtro-perchero button[aria-pressed='true'] { background: var(--tinta); color: var(--papel); }
 
-.perchero { --paso: 250px; --ancho-p: 340px; --alto-p: 480px; --enganche: 7px; position: relative; height: calc(var(--alto-p) + 110px); margin-top: 10px; user-select: none; overflow-x: clip; }
-.riel { position: absolute; top: 44px; left: 3%; right: 3%; height: 12px; border-radius: 6px; z-index: 3;
-  background: linear-gradient(180deg, #fbfbfb 0%, #c9c9c9 35%, #8e8e8e 60%, #d8d8d8 100%);
-  box-shadow: 0 6px 10px -4px rgba(0, 0, 0, .35); }
-.riel-tapa { position: absolute; top: -6px; width: 22px; height: 24px; border-radius: 6px; background: linear-gradient(180deg, #e8e8e8, #7d7d7d); }
-.riel-tapa.izq { left: -8px; } .riel-tapa.der { right: -8px; }
+.perchero { --centro: 34%; --hueco: 330px; --paso: 330px; --ancho-p: 340px; --alto-p: 480px; --enganche: 7px; position: relative; display: flow-root; height: calc(var(--alto-p) + 110px); margin-top: 10px; user-select: none; overflow-x: clip; }
+/* riel: tubo cromado sujeto a la pared con dos rosetas; la luz viene de arriba */
+.riel { position: absolute; top: 44px; left: -40px; right: -40px; height: 12px; border-radius: 6px; z-index: 3;
+  background: linear-gradient(180deg, #ffffff 0%, #e4e2df 22%, #a9a6a2 55%, #6f6b67 78%, #c9c6c2 100%); }
+.riel::after { /* sombra del tubo sobre la pared */
+  content: ''; position: absolute; left: 2%; right: 2%; top: 16px; height: 10px; border-radius: 50%;
+  background: rgba(60, 42, 24, .16); filter: blur(7px); z-index: -1;
+}
+.riel-tapa { position: absolute; top: -9px; width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #ffffff 0 12%, #d9d6d2 30%, #8d8984 70%, #5f5b57 100%);
+  box-shadow: 0 6px 10px -3px rgba(60, 42, 24, .35); }
+.riel-tapa::after { /* tornillo */
+  content: ''; position: absolute; inset: 11px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f4f2ef, #8a8681);
+}
+.riel-tapa.izq { left: -15px; } .riel-tapa.der { right: -15px; }
 .pista { position: absolute; inset: 34px 0 0; touch-action: pan-y; cursor: grab; z-index: 4; }
 .pista[data-arrastrando] { cursor: grabbing; }
 .percha {
-  position: absolute; top: 0; left: 50%; width: var(--ancho-p); margin-left: calc(var(--ancho-p) / -2);
-  transform: translateX(calc(var(--d) * var(--paso) + var(--drag, 0px))) scale(calc(1 - min(var(--ad), 1) * .3 - var(--ad) * .04));
-  transform-origin: 50% 0; transition: transform .7s var(--curva), opacity .5s;
-  opacity: calc(1 - var(--ad) * .12); z-index: calc(10 - var(--ad)); will-change: transform;
+  position: absolute; top: 0; left: var(--centro); width: var(--ancho-p); margin-left: calc(var(--ancho-p) / -2);
+  /* todas a la misma escala y con el gancho en la misma línea: solo se corren por el riel */
+  /* las de la derecha dejan un hueco para la etiqueta de la prenda elegida */
+  transform: translateX(calc(var(--d) * var(--paso) + var(--lado, 0) * var(--hueco) + var(--drag, 0px)));
+  transition: transform .7s var(--curva); z-index: calc(10 - var(--ad)); will-change: transform;
 }
+/* una sola luz: sombra suave de cada prenda sobre la pared; las vecinas, un poco apagadas */
+/* vaivén en reposo: lento, cada prenda con su propio ritmo; se suma al balanceo al moverlas */
+.percha .colgado { transform-origin: 50% 0; animation: vaiven var(--vaiven-t, 4.2s) ease-in-out var(--vaiven-d, 0s) infinite alternate; }
+@keyframes vaiven { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+/* luz cálida sobre la pared, detrás de la prenda elegida */
+.perchero::before {
+  content: ''; position: absolute; z-index: 0; left: var(--centro); top: 20px; width: min(760px, 90%); height: calc(var(--alto-p) + 40px);
+  transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(ellipse 50% 46% at 50% 38%, rgba(255, 246, 228, .75), rgba(255, 246, 228, 0) 70%);
+}
+.percha .colgado-mueve img { filter: drop-shadow(0 18px 16px rgba(60, 42, 24, .18)); transition: filter .5s; }
+.percha:not(.activa) .colgado-mueve { opacity: .9; }
+.percha:not(.activa) .colgado-mueve img { filter: drop-shadow(0 14px 14px rgba(60, 42, 24, .12)) saturate(.7) brightness(.95); }
 .pista[data-arrastrando] .percha { transition: none; }
 .percha-boton { all: unset; display: block; width: 100%; cursor: pointer; position: relative; }
 .percha-boton:focus-visible { outline: 3px solid var(--tajibo); outline-offset: 6px; border-radius: 12px; }
@@ -139,26 +164,27 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .sello { position: absolute; top: 36%; left: 50%; transform: translateX(-50%) rotate(-8deg); padding: 6px 14px; border: 3px solid var(--tajibo-osc); color: var(--tajibo-osc); background: rgba(255, 253, 248, .9); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; border-radius: 8px; }
 .sello-vendida { border-color: var(--tinta); color: var(--tinta); }
 .flecha {
-  position: absolute; top: calc(44px + var(--alto-p) * .32); z-index: 16; width: 56px; height: 56px; border-radius: 50%;
+  position: absolute; top: 26px; z-index: 16; width: 48px; height: 48px; border-radius: 50%;
   border: 2px solid var(--tinta); background: var(--blanco); font-size: 34px; line-height: 1; cursor: pointer;
   display: grid; place-items: center; padding-bottom: 4px; box-shadow: 3px 3px 0 var(--tinta); transition: transform .2s var(--curva);
 }
 .flecha:hover { transform: scale(1.08); }
-.flecha.izq { left: clamp(10px, 4vw, 60px); } .flecha.der { right: clamp(10px, 4vw, 60px); }
+.flecha.izq { left: clamp(8px, 2vw, 28px); } .flecha.der { right: clamp(8px, 2vw, 28px); }
 
 .etiqueta-precio {
-  position: absolute; right: clamp(16px, 7vw, 120px); bottom: 18px; z-index: 15; width: 310px;
+  /* cuelga junto a la prenda elegida, atada con un hilo a su costado */
+  position: absolute; left: calc(var(--centro) + 190px); top: 92px; z-index: 15; width: 344px;
   background: var(--blanco); border: 2px solid var(--tinta); border-radius: 14px 14px 22px 22px;
   padding: 30px 22px 18px; transform: rotate(2.5deg); box-shadow: 6px 6px 0 var(--tinta);
 }
-.etiqueta-precio::before { content: ''; position: absolute; top: 12px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--tinta); background: var(--tono, var(--papel)); }
-.etiqueta-hilo { position: absolute; top: -40px; left: 50%; width: 2px; height: 54px; background: var(--tinta); transform-origin: bottom; transform: rotate(-14deg); }
+.etiqueta-precio::before { content: ''; position: absolute; top: 20px; left: 14px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--tinta); background: var(--tono, var(--papel)); }
+.etiqueta-hilo { position: absolute; top: 25px; left: -56px; width: 76px; height: 2px; background: var(--tinta); transform-origin: right center; transform: rotate(16deg); }
 .etiqueta-marca { margin: 6px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
 .etiqueta-titulo { font-size: 26px; line-height: 1.08; min-height: 2.16em; }
 .etiqueta-datos { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 14px; color: var(--tinta-2); }
 .etiqueta-precio-num { font-family: var(--display); font-weight: 800; font-size: 30px; color: var(--tinta); }
-.etiqueta-acciones { display: grid; gap: 8px; }
-.etiqueta-acciones .boton { min-height: 46px; }
+.etiqueta-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.etiqueta-acciones .boton { min-height: 46px; padding-inline: 10px; }
 .etiqueta-contador { position: absolute; top: 8px; right: 14px; margin: 0; font-size: 12px; font-weight: 700; color: var(--gris); font-variant-numeric: tabular-nums; }
 .perchero-cargando { height: 520px; display: grid; place-content: center; justify-items: center; color: var(--gris); }
 
@@ -192,9 +218,16 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
   --gap: 0px;
   --h: min(calc(100cqh - var(--gap)), calc(100cqw * .96 / var(--ar)));
   --w: calc(var(--h) * var(--ar));
-  position: absolute; inset: 0; transform-origin: 50% 0; color: #2a2624;
+  position: absolute; inset: 0; transform-origin: 50% 0; color: #171514;
 }
 .colgado[data-tipo='barra'] .colgado-mueve { --gap: calc(43 * var(--u)); }
+/* escala real (perchero): el recuadro mide unos 58 cm de ancho; la prenda, su ancho en cm */
+.colgado[data-escala] .colgado-mueve {
+  --pxcm: calc(100cqw / 58);
+  --u: calc(var(--pxcm) * .24);
+  --w: min(calc(var(--cm) * var(--pxcm)), calc((100cqh - var(--gap)) * var(--ar)));
+  --h: calc(var(--w) / var(--ar));
+}
 .colgado[data-tipo='sin'] .colgado-mueve { --gap: calc(64 * var(--u)); }
 .colgado-mueve img, .colgado-capa {
   position: absolute; max-width: none; width: var(--w); height: var(--h);
@@ -313,8 +346,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .chips .limpiar { background: none; color: var(--tinta); text-decoration: underline; }
 .vacio, .vacio-pagina { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 60px 16px; color: var(--tinta-2); }
 .vacio-pagina h1 { font-size: clamp(36px, 6vw, 64px); }
-.perchero-en-tienda .perchero { --alto-p: 420px; --ancho-p: 300px; --paso: 220px; border-radius: var(--radio); background: var(--papel-2); overflow: clip; }
-.perchero-en-tienda .etiqueta-precio { right: 20px; }
+.perchero-en-tienda .perchero { --alto-p: 420px; --ancho-p: 300px; --paso: 290px; border-radius: var(--radio); background: var(--papel-2); overflow: clip; }
+.perchero-en-tienda .perchero { --centro: 32%; --hueco: 300px; }
+.perchero-en-tienda .etiqueta-precio { left: calc(var(--centro) + 170px); width: 280px; }
 .solo-movil { display: none; }
 .hoja { display: none; }
 
@@ -368,7 +402,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .bolsa-lista a { font-weight: 650; text-decoration: none; display: block; line-height: 1.2; }
 .bolsa-lista small { color: var(--gris); }
 .bolsa-lista b { font-family: var(--display); font-size: 18px; }
-.quitar { grid-column: 3; justify-self: end; border: 0; background: none; color: var(--tajibo-osc); text-decoration: underline; cursor: pointer; font-size: 14px; min-height: 28px; }
+.quitar { grid-column: 3; justify-self: end; border: 0; background: none; color: var(--tajibo-osc); text-decoration: underline; cursor: pointer; font-size: 15px; min-height: 44px; padding: 0 6px; }
 .bolsa-pie { padding: 18px 22px 24px; border-top: 2px solid var(--tinta); background: var(--blanco); }
 .bolsa-total { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px; }
 .bolsa-total b { font-family: var(--display); font-size: 30px; }
@@ -433,14 +467,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
   body { font-size: 16px; }
   .logo-bajada { display: none; }
   .boton-bolsa span:not(.globo) { display: none; }
-  .perchero { --paso: 58vw; --ancho-p: 68vw; --alto-p: 380px; --enganche: 3px; height: auto; padding-bottom: 20px; }
+  .perchero { --centro: 50%; --hueco: 0px; --paso: 66vw; --ancho-p: 68vw; --alto-p: 380px; --enganche: 3px; height: auto; padding-bottom: 20px; }
   .pista { position: relative; inset: auto; height: calc(var(--alto-p) + 10px); margin-top: 34px; }
   .riel { top: 40px; }
-  .flecha { width: 46px; height: 46px; font-size: 28px; top: calc(40px + var(--alto-p) / 2); }
-  .etiqueta-precio { position: relative; right: auto; bottom: auto; width: auto; margin: 8px 16px 0; transform: rotate(-1deg); }
-  .etiqueta-hilo { display: none; }
+  .flecha { width: 44px; height: 44px; font-size: 26px; top: 24px; }
+  .etiqueta-precio { position: relative; left: auto; top: auto; width: auto; margin: 8px 16px 0; transform: rotate(-1deg); }
+  .etiqueta-hilo { top: -30px; left: 19px; width: 2px; height: 36px; transform: none; }
   .etiqueta-titulo { min-height: 0; font-size: 24px; }
-  .etiqueta-acciones { grid-template-columns: 1fr 1fr; }
+  .etiqueta-acciones { grid-template-columns: 1fr; }
   .portada-mascota { display: none; }
   .estilos-rejilla { grid-template-columns: 1fr 1fr; }
   .estilo-carta { min-height: 280px; padding: 16px; }
@@ -448,5 +482,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
   .redes-mosaico { grid-template-columns: repeat(4, 1fr); }
   .pie-columnas { grid-template-columns: 1fr; }
   .vista-cambio { order: 3; }
-  .perchero-en-tienda .perchero { --alto-p: 340px; --ancho-p: 64vw; --paso: 56vw; }
+  .perchero-en-tienda .perchero { --alto-p: 340px; --ancho-p: 64vw; --paso: 62vw; --centro: 50%; --hueco: 0px; }
+  .perchero-en-tienda .etiqueta-precio { left: auto; width: auto; }
 }

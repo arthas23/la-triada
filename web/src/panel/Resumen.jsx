@@ -28,6 +28,8 @@ export default function Resumen() {
       </div>
       <section className="tarjeta-panel">
         <h2>Ventas por semana</h2>
+        <div className="barras-caja">
+        {!r.serie.some((x) => x.ventas) && <p className="barras-vacio">Aún no hay ventas en este período</p>}
         <div className="barras" role="img" aria-label={`Ventas semanales: ${r.serie.map((x) => `${fecha(x.semana)} ${bs(x.ventas)}`).join(', ')}`}>
           {r.serie.map((x) => (
             <div key={x.semana} className="barra">
@@ -36,6 +38,7 @@ export default function Resumen() {
               <span className="barra-fecha">{fecha(x.semana)}</span>
             </div>
           ))}
+        </div>
         </div>
       </section>
       <div className="dos-columnas">

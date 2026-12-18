@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { api, bs } from '../api.js';
 
 const ESTADOS = ['pendiente', 'confirmado', 'pagado', 'entregado', 'cancelado'];
+const ETIQUETA = { pendiente: 'Pendientes', confirmado: 'Confirmados', pagado: 'Pagados', entregado: 'Entregados', cancelado: 'Cancelados' };
+const VACIO = { '': 'No hay pedidos todavía.', pendiente: 'No hay pedidos pendientes.', confirmado: 'No hay pedidos confirmados.', pagado: 'No hay pedidos pagados.', entregado: 'No hay pedidos entregados.', cancelado: 'No hay pedidos cancelados.' };
 const SIGUIENTE = {
   pendiente: [['confirmado', 'Confirmar'], ['cancelado', 'Cancelar']],
   confirmado: [['pagado', 'Marcar pagado'], ['cancelado', 'Cancelar']],
@@ -34,10 +36,10 @@ export default function Pedidos() {
       <header className="panel-cabeza"><h1>Pedidos</h1></header>
       <div className="pestanas" role="group" aria-label="Filtrar por estado">
         <button type="button" aria-pressed={!estado} onClick={() => setEstado('')}>Todos</button>
-        {ESTADOS.map((e) => <button key={e} type="button" aria-pressed={estado === e} onClick={() => setEstado(e)}>{e}</button>)}
+        {ESTADOS.map((e) => <button key={e} type="button" aria-pressed={estado === e} onClick={() => setEstado(e)}>{ETIQUETA[e]}</button>)}
       </div>
       {error && <p className="error" role="alert">{error}</p>}
-      {!lista ? <p>Cargando…</p> : !lista.length ? <p className="nota">No hay pedidos {estado && `en estado ${estado}`}.</p> : (
+      {!lista ? <p>Cargando…</p> : !lista.length ? <p className="nota">{VACIO[estado]}</p> : (
         <div className="pedidos">
           {lista.map((p) => {
             const resta = p.reserva_expira ? Math.round((new Date(p.reserva_expira) - ahora) / 60000) : null;

@@ -20,8 +20,8 @@ export default function Prenda() {
   useEffect(() => {
     setR(null); setError(null); setFoto(0);
     api(`/productos/${slug}`)
-      .then((x) => { setR(x); evento('view_item', { id: x.producto._id, estilo: x.producto.estilo, tipo: x.producto.tipo, precio: x.producto.precio }); })
-      .catch((e) => setError(e));
+      .then((x) => { setR(x); document.title = `${x.producto.titulo} · LA TRIADA`; evento('view_item', { id: x.producto._id, estilo: x.producto.estilo, tipo: x.producto.tipo, precio: x.producto.precio }); })
+      .catch((e) => { setError(e); document.title = 'Prenda no encontrada · LA TRIADA'; });
   }, [slug]);
 
   useEffect(() => {
@@ -98,16 +98,12 @@ export default function Prenda() {
           <h1>{p.titulo}</h1>
           <p className="ficha-precio">{bs(p.precio)}</p>
 
-          <dl className="ficha-tabla">
-            <div><dt>Talla</dt><dd>{p.talla_etiqueta || 'Sin etiqueta: pídenos las medidas'}</dd></div>
-            <div><dt>Tipo</dt><dd>{tipo?.nombre || p.tipo}</dd></div>
-            <div><dt>Perchero</dt><dd>{estilo?.nombre || p.estilo}</dd></div>
-            <div><dt>Condición</dt><dd>{p.condicion ? <Condicion n={p.condicion} /> : 'Revisada a mano. Te mandamos fotos de cerca por WhatsApp.'}</dd></div>
-            {p.medidas_cm && Object.keys(p.medidas_cm).length > 0 && (
-              <div><dt>Medidas</dt><dd>{Object.entries(p.medidas_cm).map(([k, v]) => `${k} ${v} cm`).join(' · ')}</dd></div>
-            )}
-            <div><dt>Código</dt><dd>{p.sku}</dd></div>
-          </dl>
+          <div className="ficha-acciones">
+            <button type="button" className="boton boton-tinta grande" disabled={!disponible || tiene(p._id)} onClick={() => agregar(p)}>
+              {tiene(p._id) ? 'Ya está en tu bolsa' : disponible ? 'Llevar a la bolsa' : 'Reservada por ahora'}
+            </button>
+            <button type="button" className="boton boton-borde" onClick={compartir}>{copiado ? 'Enlace copiado' : 'Compartir'}</button>
+          </div>
 
           <div className="pieza-unica">
             <Mascota gesto={disponible ? 'guino' : 'sorpresa'} size={58} />
@@ -118,19 +114,23 @@ export default function Prenda() {
             </p>
           </div>
 
-          <div className="ficha-acciones">
-            <button type="button" className="boton boton-tinta grande" disabled={!disponible || tiene(p._id)} onClick={() => agregar(p)}>
-              {tiene(p._id) ? 'Ya está en tu bolsa' : disponible ? 'Llevar a la bolsa' : 'Reservada por ahora'}
-            </button>
-            <button type="button" className="boton boton-borde" onClick={compartir}>{copiado ? 'Enlace copiado' : 'Compartir'}</button>
-          </div>
+          <dl className="ficha-tabla">
+            <div><dt>Talla</dt><dd>{p.talla_etiqueta || 'Sin etiqueta: pídenos las medidas'}</dd></div>
+            <div><dt>Tipo</dt><dd>{tipo?.nombre || p.tipo}</dd></div>
+            <div><dt>Perchero</dt><dd>{estilo?.nombre || p.estilo}</dd></div>
+            <div><dt>Condición</dt><dd>{p.condicion ? <Condicion n={p.condicion} /> : 'Revisada a mano. Te mandamos fotos de cerca por WhatsApp.'}</dd></div>
+            {p.medidas_cm && Object.keys(p.medidas_cm).length > 0 && (
+              <div><dt>Medidas</dt><dd>{Object.entries(p.medidas_cm).map(([k, v]) => `${k} ${v} cm`).join(' · ')}</dd></div>
+            )}
+            <div><dt>Código</dt><dd>{p.sku}</dd></div>
+          </dl>
           <p className="ficha-desc">{p.descripcion}</p>
         </div>
       </article>
 
       {r.relacionadas.length > 0 && (
         <section className="bloque" aria-labelledby="t-rel">
-          <header className="bloque-cabeza"><p className="sobretitulo">Del mismo perchero</p><h2 id="t-rel">También te puede gustar</h2></header>
+          <header className="bloque-cabeza"><h2 id="t-rel">También te puede gustar</h2></header>
           <div className="rejilla">{r.relacionadas.slice(0, 4).map((x, k) => <Tarjeta key={x._id} p={x} posicion={k} lista="relacionadas" />)}</div>
         </section>
       )}

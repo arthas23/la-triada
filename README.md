@@ -330,6 +330,25 @@ La prenda se balancea desde el punto donde toca el riel. `Colgado.jsx` lo resuel
 perchero, las tarjetas, la ficha y las cartas de los percheros. Al cargar, el seed pone `?v=` en
 cada foto para que el navegador no muestre una versión vieja de su caché. Desde el panel, **Inventario → Foto** sube una imagen y corre el mismo recorte en el servidor.
 
+**Diseño del perchero.** Se pensó como un riel de tienda real:
+
+- **Escala real.** Cada prenda se muestra a su ancho aproximado según el tipo (abrigo unos 66 cm,
+  blusa 50 cm, crop top 38 cm; tabla `ANCHO_CM` en `Colgado.jsx`), todas con la misma escala.
+- **Una sola línea de ganchos.** Las vecinas no se achican: todas cuelgan a la misma altura y solo
+  se apagan un poco para que la elegida mande.
+- **Herrajes iguales.** El gancho dibujado es de plástico negro, como los de las fotos; el riel es un
+  tubo cromado con dos rosetas en la pared.
+- **Una sola luz.** Sombra suave de cada prenda y del riel sobre la pared, y un halo cálido detrás
+  de la elegida.
+- **Etiqueta atada a su prenda.** En pantallas anchas la elegida queda a la izquierda y la etiqueta
+  de precio cuelga a su lado con un hilo; las siguientes dejan ese espacio libre.
+- **Movimiento.** Vaivén lento en reposo (cada prenda con su ritmo) más el balanceo al moverlas,
+  siempre desde el gancho. Con "reducir movimiento" activado, no se mueven.
+
+Herramientas de diseño usadas: las skills [taste-skill](https://github.com/Leonxlnx/taste-skill),
+[ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) e
+[impeccable](https://github.com/pbakaus/impeccable) como criterio y lista de revisión.
+
 ## Pruebas
 
 Todavía no hay pruebas automáticas ni integración continua. Lo que se probó a mano antes de la

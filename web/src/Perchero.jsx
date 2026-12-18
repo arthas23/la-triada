@@ -72,7 +72,9 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
   const soltar = () => {
     if (!toque.current) return;
     const dx = arrastre;
-    const paso = window.innerWidth <= 700 ? window.innerWidth * 0.58 : 250;
+    // el mismo paso que usa el CSS (--paso), en px o en vw
+    const v = getComputedStyle(pista.current).getPropertyValue('--paso').trim();
+    const paso = v.endsWith('vw') ? (parseFloat(v) * window.innerWidth) / 100 : parseFloat(v) || 300;
     const saltos = Math.round(-dx / (paso * 0.7));
     setArrastre(0);
     if (saltos) ir(pos + saltos);
@@ -109,7 +111,15 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
             <div
               key={p._id}
               className={`percha ${d === 0 ? 'activa' : ''}`}
-              style={{ '--d': d, '--ad': Math.min(Math.abs(d), 3), visibility: cerca ? undefined : 'hidden' }}
+              style={{
+                '--d': d,
+                '--ad': Math.min(Math.abs(d), 3),
+                '--lado': d > 0 ? 1 : 0,
+                // ritmo propio del vaivén (estable por prenda)
+                '--vaiven-t': `${3.6 + (k % 5) * 0.35}s`,
+                '--vaiven-d': `${-(k % 7) * 0.6}s`,
+                visibility: cerca ? undefined : 'hidden',
+              }}
               aria-hidden={d !== 0}
             >
               <button
@@ -127,6 +137,7 @@ export default function Perchero({ productos, onCambio, etiqueta = 'Perchero de 
                 {cerca ? (
                   <Colgado
                     p={p}
+                    escala
                     ref={(el) => { perchas.current[k] = el; }}
                     alt={d === 0 ? p.titulo : ''}
                     carga={Math.abs(d) <= 2 ? 'eager' : 'lazy'}

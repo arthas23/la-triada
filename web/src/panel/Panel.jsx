@@ -35,9 +35,9 @@ function Acceso({ onEntrar }) {
         <Logo />
         <Mascota gesto={error ? 'sorpresa' : 'guino'} size={96} />
         <h1>Panel de la tienda</h1>
-        <label>Correo<input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-        <label>Contraseña<input type="password" autoComplete="current-password" value={clave} onChange={(e) => setClave(e.target.value)} required /></label>
-        <p className="error" role="alert">{error}</p>
+        <label>Correo<input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required aria-invalid={error ? true : undefined} aria-describedby={error ? 'acceso-error' : undefined} /></label>
+        <label>Contraseña<input type="password" autoComplete="current-password" value={clave} onChange={(e) => setClave(e.target.value)} required aria-invalid={error ? true : undefined} aria-describedby={error ? 'acceso-error' : undefined} /></label>
+        {error && <p className="error" id="acceso-error" role="alert">{error}</p>}
         <button className="boton boton-tinta ancho" disabled={cargando}>{cargando ? 'Entrando…' : 'Entrar'}</button>
         <Link className="boton-texto" to="/">← Volver a la tienda</Link>
       </form>

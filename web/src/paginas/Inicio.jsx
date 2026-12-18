@@ -28,13 +28,13 @@ export default function Inicio() {
 
   const s = datos?.sitio || {};
   const estilos = datos?.estilos || [];
-  const redes = (s.redes || []).filter((r) => r.visible);
+  // solo las redes con enlace: una carta sin enlace parece rota
+  const redes = (s.redes || []).filter((r) => r.visible && r.url);
 
   return (
     <>
       <section className="portada" style={{ '--tono': tono }}>
         <div className="portada-texto">
-          <p className="sobretitulo"><Simbolo size={22} /> Santa Cruz de la Sierra · segunda mano</p>
           <h1>{s.titular || 'Ropa con historia, colgada para ti.'}</h1>
           <p className="portada-bajada">{s.subtitular}</p>
         </div>
@@ -56,7 +56,6 @@ export default function Inicio() {
 
       <section className="bloque estilos-bloque" aria-labelledby="t-estilos">
         <header className="bloque-cabeza">
-          <p className="sobretitulo">Cinco percheros</p>
           <h2 id="t-estilos">¿Qué te vas a poner hoy?</h2>
         </header>
         <div className="estilos-rejilla">
@@ -64,7 +63,6 @@ export default function Inicio() {
             const tres = productos.filter((p) => p.estilo === e.slug).slice(0, 3);
             return (
               <Link key={e.slug} to={`/estilo/${e.slug}`} className="estilo-carta" style={{ '--c': e.color }}>
-                <span className="estilo-num">0{k + 1}</span>
                 <span className="estilo-mini-riel" aria-hidden="true">
                   {tres.map((p) => <Colgado key={p._id} p={p} sizes="120px" />)}
                 </span>
@@ -81,7 +79,6 @@ export default function Inicio() {
         <section className="bloque" aria-labelledby="t-dest">
           <header className="bloque-cabeza fila">
             <div>
-              <p className="sobretitulo">Vitrina</p>
               <h2 id="t-dest">Las que no van a durar</h2>
             </div>
             <Link className="enlace-flecha" to="/tienda">Ver todo →</Link>
@@ -94,7 +91,6 @@ export default function Inicio() {
 
       <section className="bloque como" aria-labelledby="t-como">
         <div className="como-texto">
-          <p className="sobretitulo">Sin cuentas, sin vueltas</p>
           <h2 id="t-como">Comprar es así de fácil</h2>
           <ol className="pasos">
             <li><b>Elige</b><span>Llena tu bolsa con las prendas que te gustan. Cada una es la única.</span></li>
@@ -110,23 +106,20 @@ export default function Inicio() {
 
       <section className="bloque redes" aria-labelledby="t-redes">
         <header className="bloque-cabeza">
-          <p className="sobretitulo">Las redes son nuestra vitrina</p>
           <h2 id="t-redes">Lo nuevo sale primero en redes</h2>
         </header>
-        <div className="redes-rejilla">
+        {redes.length > 0 && <div className="redes-rejilla">
           {redes.map((r) => {
             const contenido = (
               <>
                 <span className="red-nombre">{r.red}</span>
                 <span className="red-usuario">{r.usuario}</span>
-                <span className="red-ir">{r.url ? 'Seguir →' : 'Muy pronto'}</span>
+                <span className="red-ir">Seguir →</span>
               </>
             );
-            return r.url
-              ? <a key={r.red} className="red-carta" href={r.url} target="_blank" rel="noopener noreferrer">{contenido}</a>
-              : <div key={r.red} className="red-carta inactiva">{contenido}</div>;
+            return <a key={r.red} className="red-carta" href={r.url} target="_blank" rel="noopener noreferrer">{contenido}</a>;
           })}
-        </div>
+        </div>}
         <div className="redes-mosaico" aria-hidden="true">
           {productos.slice(10, 22).map((p) => (
             <span key={p._id} style={{ background: p.color_fondo }}><img src={p.imagenes.colgada_sm} alt="" loading="lazy" /></span>

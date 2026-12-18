@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, bs } from '../api.js';
 
 const PUB = { publicada: 'Publicada', borrador: 'Borrador', programada: 'Programada', archivada: 'Retirada' };
@@ -11,6 +11,7 @@ export default function Inventario({ usuario }) {
   const [q, setQ] = useState('');
   const [filtro, setFiltro] = useState('');
   const [editando, setEditando] = useState(null);
+  const [avisos, setAvisos] = useState({});
   const admin = usuario.rol === 'admin';
 
   const cargar = () => api('/admin/productos').then((r) => setLista(r.productos));
@@ -20,9 +21,22 @@ export default function Inventario({ usuario }) {
     (!q || norm(`${p.titulo} ${p.marca} ${p.sku}`).includes(norm(q))) &&
     (!filtro || p.estado_stock === filtro || p.estado_publicacion === filtro)), [lista, q, filtro]);
 
-  async function guardarRapido(p, cambios) {
-    const r = await api(`/admin/productos/${p._id}`, { metodo: 'PATCH', cuerpo: cambios });
-    setLista((xs) => xs.map((x) => (x._id === p._id ? r.producto : x)));
+  const avisar = (id, texto, tipo = '') => setAvisos((a) => ({ ...a, [id]: { texto, tipo } }));
+
+  // Guarda un cambio rápido de la fila: muestra el estado y, si falla, vuelve al valor anterior.
+  async function guardarRapido(p, cambios, revertir) {
+    setLista((xs) => xs.map((x) => (x._id === p._id ? { ...x, ...cambios } : x)));
+    avisar(p._id, 'Guardando…');
+    try {
+      const r = await api(`/admin/productos/${p._id}`, { metodo: 'PATCH', cuerpo: cambios });
+      setLista((xs) => xs.map((x) => (x._id === p._id ? r.producto : x)));
+      avisar(p._id, 'Guardado', 'ok');
+      setTimeout(() => setAvisos((a) => (a[p._id]?.tipo === 'ok' ? { ...a, [p._id]: { texto: '', tipo: '' } } : a)), 2500);
+    } catch (er) {
+      setLista((xs) => xs.map((x) => (x._id === p._id ? p : x)));
+      revertir?.();
+      avisar(p._id, `No se guardó: ${er.message}`, 'error');
+    }
   }
 
   async function nueva() {
@@ -52,10 +66,13 @@ export default function Inventario({ usuario }) {
             <tbody>
               {visibles.map((p) => (
                 <tr key={p._id}>
-                  <td>
+                  <td className="col-prenda">
                     <div className="celda-prenda">
                       <span style={{ background: p.color_fondo }}><img src={p.imagenes?.colgada_sm} alt="" loading="lazy" /></span>
-                      <div><b>{p.titulo}</b><small>{p.sku} · {p.marca}</small></div>
+                      <div>
+                        <b>{p.titulo}</b><small>{p.sku} · {p.marca}</small>
+                        <small className={`fila-aviso ${avisos[p._id]?.tipo || ''}`} aria-live="polite">{avisos[p._id]?.texto || ''}</small>
+                      </div>
                     </div>
                   </td>
                   <td>{tax.estilos.find((e) => e.slug === p.estilo)?.nombre || p.estilo}</td>
@@ -63,7 +80,11 @@ export default function Inventario({ usuario }) {
                   <td>
                     <input
                       className="precio-rapido" type="number" min="0" defaultValue={p.precio} aria-label={`Precio de ${p.titulo}`}
-                      onBlur={(e) => Number(e.target.value) !== p.precio && guardarRapido(p, { precio: e.target.value })}
+                      onBlur={(e) => {
+                        const campo = e.target;
+                        if (campo.value === '' || Number(campo.value) === p.precio) { campo.value = p.precio; return; }
+                        guardarRapido(p, { precio: Number(campo.value) }, () => { campo.value = p.precio; });
+                      }}
                     />
                   </td>
                   <td>
@@ -73,13 +94,15 @@ export default function Inventario({ usuario }) {
                   </td>
                   <td><span className={`estado estado-${p.estado_stock}`}>{p.estado_stock}</span></td>
                   <td>
-                    <input
-                      type="checkbox" checked={Boolean(p.destacado && new Date(p.destacado.hasta) > new Date())}
-                      aria-label={`Mostrar ${p.titulo} en la vitrina`}
-                      onChange={(e) => guardarRapido(p, { destacado: e.target.checked ? { desde: new Date(), hasta: new Date(Date.now() + 30 * 864e5) } : null })}
-                    />
+                    <label className="casilla-celda">
+                      <input
+                        type="checkbox" checked={Boolean(p.destacado && new Date(p.destacado.hasta) > new Date())}
+                        aria-label={`Mostrar ${p.titulo} en la vitrina`}
+                        onChange={(e) => guardarRapido(p, { destacado: e.target.checked ? { desde: new Date().toISOString(), hasta: new Date(Date.now() + 30 * 864e5).toISOString() } : null })}
+                      />
+                    </label>
                   </td>
-                  <td><button type="button" className="boton-texto" onClick={() => setEditando(p)}>Editar</button></td>
+                  <td><button type="button" className="boton-texto boton-editar" onClick={() => setEditando(p)} aria-label={`Editar ${p.titulo}`}>Editar</button></td>
                 </tr>
               ))}
             </tbody>
@@ -109,6 +132,29 @@ function Editor({ p, tax, admin, onCerrar, onGuardado }) {
   const [msg, setMsg] = useState('');
   const [subiendo, setSubiendo] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const cajaRef = useRef(null);
+  const tituloRef = useRef(null);
+  const cerrarRef = useRef(onCerrar);
+  cerrarRef.current = onCerrar;
+
+  // Al abrir: foco en Título. Al cerrar: el foco vuelve al botón que abrió el editor.
+  useEffect(() => {
+    const previo = document.activeElement;
+    tituloRef.current?.focus();
+    return () => { if (previo && document.contains(previo)) previo.focus(); };
+  }, []);
+
+  function teclado(e) {
+    if (e.key === 'Escape') { e.stopPropagation(); cerrarRef.current(); return; }
+    if (e.key !== 'Tab') return;
+    const enfocables = [...cajaRef.current.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => el.offsetParent !== null);
+    if (!enfocables.length) return;
+    const primero = enfocables[0];
+    const ultimo = enfocables[enfocables.length - 1];
+    if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+  }
 
   async function guardar(e) {
     e.preventDefault();
@@ -138,9 +184,10 @@ function Editor({ p, tax, admin, onCerrar, onGuardado }) {
   }
 
   return (
-    <div className="modal-capa" role="dialog" aria-modal="true" aria-labelledby="ed-titulo" onKeyDown={(e) => e.key === 'Escape' && onCerrar()}>
-      <form className="modal" onSubmit={guardar}>
+    <div className="modal-capa" role="dialog" aria-modal="true" aria-labelledby="ed-titulo" onKeyDown={teclado}>
+      <form className="modal" onSubmit={guardar} ref={cajaRef}>
         <header><h2 id="ed-titulo">Editar prenda</h2><button type="button" className="cerrar" onClick={onCerrar} aria-label="Cerrar">×</button></header>
+        <div className="modal-cuerpo">
         <div className="editor">
           <div className="editor-foto" style={{ background: p.color_fondo }}>
             {imagenes?.colgada_sm ? <img src={imagenes.colgada_sm} alt="" /> : <p>Sin foto</p>}
@@ -150,7 +197,7 @@ function Editor({ p, tax, admin, onCerrar, onGuardado }) {
             <small>Ideal: ficha con fondo liso (como las de la carpeta). Se recorta sola.</small>
           </div>
           <div className="editor-campos">
-            <label className="ancho">Título<input value={f.titulo} onChange={set('titulo')} required /></label>
+            <label className="ancho">Título<input ref={tituloRef} value={f.titulo} onChange={set('titulo')} required /></label>
             <label>Marca<input value={f.marca} onChange={set('marca')} /></label>
             <label>Talla<input value={f.talla_etiqueta} onChange={set('talla_etiqueta')} placeholder="M, S/M, 38…" /></label>
             <label>Precio (Bs)<input type="number" min="0" value={f.precio} onChange={set('precio')} /></label>
@@ -175,12 +222,13 @@ function Editor({ p, tax, admin, onCerrar, onGuardado }) {
             <label className="ancho">Descripción<textarea rows="4" value={f.descripcion} onChange={set('descripcion')} /></label>
           </div>
         </div>
+        <p className="nota">Precio actual en la tienda: {bs(p.precio)} · Código {p.sku}</p>
+        </div>
         <footer>
           <p className="nota" role="status">{msg}</p>
           <button type="button" className="boton boton-borde" onClick={onCerrar}>Cancelar</button>
           <button className="boton boton-tinta">Guardar</button>
         </footer>
-        <p className="nota">Precio actual en la tienda: {bs(p.precio)} · Código {p.sku}</p>
       </form>
     </div>
   );

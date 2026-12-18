@@ -1,6 +1,6 @@
 # LA TRIADA · Ropa con historia
 
-Tienda en línea de ropa de segunda mano de Santa Cruz de la Sierra, Bolivia. Cada prenda es única
+Tienda en línea de ropa con historia de Santa Cruz de la Sierra, Bolivia. Cada prenda es única
 (una unidad por SKU): el visitante recorre los percheros, arma su bolsa sin crear cuenta y confirma
 el pedido por WhatsApp. La tienda administra inventario, pedidos y la portada desde un panel con roles.
 
@@ -29,7 +29,7 @@ Este repositorio reúne la **tienda web** (React), el **Core API** (Express 5) y
 
 ## Quiénes somos
 
-LA TRIADA es una tienda de ropa de segunda mano de Santa Cruz de la Sierra. Elegimos cada prenda una
+LA TRIADA es una tienda de ropa con historia de Santa Cruz de la Sierra. Elegimos cada prenda una
 por una, la revisamos a mano y la colgamos en uno de nuestros cinco percheros:
 
 | Perchero | Para qué |

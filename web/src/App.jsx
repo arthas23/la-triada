@@ -52,7 +52,7 @@ export default function App() {
     <SitioCtx.Provider value={sitio}>
       <a className="saltar" href="#contenido">Saltar al contenido</a>
       <Anuncio texto={sitio?.sitio?.anuncio} />
-      <Cabecera estilos={sitio?.estilos || []} />
+      <Cabecera estilos={sitio?.estilos || []} vendidas={sitio?.vendidas || 0} />
       <main id="contenido">
         <Routes>
           <Route path="/" element={<Inicio />} />
@@ -84,7 +84,7 @@ function Anuncio({ texto }) {
   );
 }
 
-function Cabecera({ estilos }) {
+function Cabecera({ estilos, vendidas }) {
   const { items, setAbierta } = useBolsa();
   const [menu, setMenu] = useState(false);
   const loc = useLocation();
@@ -97,7 +97,7 @@ function Cabecera({ estilos }) {
         {estilos.map((e) => (
           <NavLink key={e.slug} to={`/estilo/${e.slug}`} style={{ '--c': e.color }}>{e.nombre}</NavLink>
         ))}
-        <NavLink to="/vendidas">Ya se fueron</NavLink>
+        {vendidas > 0 && <NavLink to="/vendidas">Ya se fueron</NavLink>}
       </nav>
       <div className="cabecera-acciones">
         <button
@@ -155,7 +155,7 @@ function Pie() {
           <h2 id="pie-tienda">La tienda</h2>
           <ul>
             <li><Link to="/tienda">Toda la tienda</Link></li>
-            <li><Link to="/vendidas">Ya se fueron</Link></li>
+            {datos?.vendidas > 0 && <li><Link to="/vendidas">Ya se fueron</Link></li>}
             <li><Link to="/privacidad">Aviso de privacidad</Link></li>
           </ul>
         </nav>

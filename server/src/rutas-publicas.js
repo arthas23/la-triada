@@ -28,7 +28,7 @@ function limpiar(p) {
 }
 
 r.get('/sitio', async (_req, res) => {
-  const [sitio, estilos, tipos, conteo] = await Promise.all([
+  const [sitio, estilos, tipos, conteo, vendidas] = await Promise.all([
     col('site_content').findOne({ _id: 'sitio' }),
     col('styles').find({ activo: true }).sort({ orden: 1 }).toArray(),
     col('garment_types').find().sort({ orden: 1 }).toArray(),
@@ -38,6 +38,7 @@ r.get('/sitio', async (_req, res) => {
         { $group: { _id: '$estilo', n: { $sum: 1 } } },
       ])
       .toArray(),
+    col('products').countDocuments({ estado_stock: 'vendida', estado_publicacion: { $ne: 'borrador' } }),
   ]);
   const porEstilo = Object.fromEntries(conteo.map((c) => [c._id, c.n]));
   const { whatsapp, ...publico } = sitio || {};
@@ -45,6 +46,7 @@ r.get('/sitio', async (_req, res) => {
     sitio: { ...publico, tiene_whatsapp: Boolean(whatsapp) },
     estilos: estilos.map((e) => ({ ...e, prendas: porEstilo[e.slug] || 0 })),
     tipos,
+    vendidas,
   });
 });
 

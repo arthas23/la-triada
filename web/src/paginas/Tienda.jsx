@@ -7,10 +7,10 @@ import Tarjeta from '../Tarjeta.jsx';
 import Perchero from '../Perchero.jsx';
 
 const PRECIOS = [
-  { id: 'hasta60', nombre: 'Hasta Bs 60', min: 0, max: 60 },
+  { id: 'hasta40', nombre: 'Hasta Bs 40', min: 0, max: 40 },
+  { id: '41a60', nombre: 'Bs 41 a 60', min: 41, max: 60 },
   { id: '61a100', nombre: 'Bs 61 a 100', min: 61, max: 100 },
-  { id: '101a150', nombre: 'Bs 101 a 150', min: 101, max: 150 },
-  { id: 'mas150', nombre: 'Más de Bs 150', min: 151, max: Infinity },
+  { id: 'mas100', nombre: 'Más de Bs 100', min: 101, max: Infinity },
 ];
 const ORDEN_TALLAS = ['XS', 'S', 'S/M', 'M', 'M/L', 'L', 'XL', 'G', '2XL/3XL'];
 const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

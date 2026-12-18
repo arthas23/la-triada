@@ -36,7 +36,7 @@ for (const t of TIPOS) {
 const nombreEstilo = Object.fromEntries(ESTILOS.map((e) => [e.slug, e.nombre.toLowerCase()]));
 function descripcion(titulo, marca, estilo) {
   const origen = marca === 'Ropa americana' ? 'Ropa americana seleccionada' : `Marca ${marca}`;
-  return `${titulo}. ${origen}, de segunda mano y revisada a mano en Santa Cruz. ` +
+  return `${titulo}. ${origen}, elegida y revisada a mano en Santa Cruz. ` +
     `Va en nuestro perchero ${nombreEstilo[estilo]}. Es la única: cuando se va, no vuelve.`;
 }
 
@@ -118,7 +118,7 @@ await col('site_content').updateOne(
   {
     $setOnInsert: {
       titular: 'Ropa con historia, colgada para ti.',
-      subtitular: 'Piezas únicas de segunda mano, elegidas una por una en Santa Cruz de la Sierra.',
+      subtitular: 'Piezas únicas, elegidas una por una en Santa Cruz de la Sierra.',
       anuncio: 'Cada prenda es única · Pedidos por WhatsApp · Entregas en Santa Cruz',
       whatsapp: '59162086076',
       direccion: 'Santa Cruz de la Sierra, Bolivia',

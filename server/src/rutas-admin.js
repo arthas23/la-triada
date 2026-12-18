@@ -122,6 +122,18 @@ function validar(body, rol) {
   return set;
 }
 
+// Borra una prenda nueva que nunca se completó (borrador sin foto, sin pedidos).
+r.delete('/productos/:id', inventario, async (req, res) => {
+  if (!ObjectId.isValid(req.params.id)) return res.status(404).end();
+  const _id = new ObjectId(req.params.id);
+  const enPedido = await col('orders').countDocuments({ 'items.producto_id': _id });
+  const out = enPedido ? { deletedCount: 0 } : await col('products').deleteOne({
+    _id, estado_publicacion: 'borrador', 'imagenes.colgada': { $exists: false },
+  });
+  if (!out.deletedCount) return res.status(409).json({ error: { codigo: 'NO_BORRABLE', mensaje: 'Solo se borra una prenda nueva sin foto ni pedidos.' } });
+  res.status(204).end();
+});
+
 r.patch('/productos/:id', inventario, async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) return res.status(404).end();
   const set = validar(req.body || {}, req.usuario.rol);

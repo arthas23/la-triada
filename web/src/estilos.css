@@ -383,11 +383,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .pie-puntos i:nth-child(3) { background: #8DB58A; }
 
 /* ============ tienda ============ */
-.tienda { max-width: var(--ancho); margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 0; }
-.tienda-cabeza { padding: 10px 0 24px; border-bottom: 2px solid var(--tinta); margin-bottom: 20px; }
-.tienda-cabeza h1 { font-size: clamp(48px, 9vw, 120px); font-weight: 700; position: relative; display: inline-block; }
+.tienda { max-width: var(--ancho); margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) 0; }
+.tienda-cabeza { padding: 4px 0 16px; border-bottom: 2px solid var(--tinta); margin-bottom: 16px; }
+.tienda-cabeza h1 { font-size: clamp(40px, 6vw, 76px); font-weight: 700; position: relative; display: inline-block; margin: 4px 0 6px; }
 .tienda[style] .tienda-cabeza h1::after { content: ''; position: absolute; right: -.35em; top: .15em; width: .22em; height: .22em; border-radius: 50%; background: var(--c); }
-.tienda-cabeza p { max-width: 56ch; color: var(--tinta-2); font-size: 18px; }
+.tienda-cabeza p { max-width: 56ch; color: var(--tinta-2); font-size: 17px; margin: 0 0 12px; }
 .migas { font-size: 14px; color: var(--gris); margin-bottom: 12px; }
 .migas a { color: var(--tinta-2); }
 .estilos-chips { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -450,6 +450,22 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.02; l
 .ficha-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
 .ficha-acciones .boton-tinta { flex: 1; }
 .ficha-desc { color: var(--tinta-2); margin-top: 22px; }
+/* barra fija de compra: solo en el celular, cuando los botones de arriba ya no se ven */
+.barra-compra { display: none; }
+@media (max-width: 700px) {
+  .barra-compra {
+    display: flex; align-items: center; gap: 12px; position: fixed; z-index: 40; left: 0; right: 0; bottom: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--papel);
+    border-top: 2px solid var(--tinta); transform: translateY(110%); transition: transform .3s var(--curva, ease);
+  }
+  .barra-compra.visible { transform: none; }
+  body:has(.barra-compra) .pie { padding-bottom: 76px; } /* que la barra no tape el final del pie */
+  .barra-compra-dato { flex: 1; min-width: 0; display: grid; line-height: 1.2; }
+  .barra-compra-titulo { font-weight: 650; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .barra-compra-precio { font-family: var(--display); font-weight: 800; font-size: 20px; }
+  .barra-compra .boton { flex: none; min-height: 48px; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .barra-compra { transition: none; } }
 
 /* ============ bolsa ============ */
 .bolsa-capa { position: fixed; inset: 0; z-index: 60; background: rgba(30, 27, 24, .45); opacity: 0; pointer-events: none; transition: opacity .3s; }

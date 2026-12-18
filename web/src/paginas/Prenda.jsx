@@ -16,6 +16,8 @@ export default function Prenda() {
   const [foto, setFoto] = useState(0);
   const [copiado, setCopiado] = useState(false);
   const colgante = useRef(null);
+  const acciones = useRef(null);
+  const [verBarra, setVerBarra] = useState(false);
 
   useEffect(() => {
     setR(null); setError(null); setFoto(0);
@@ -30,6 +32,15 @@ export default function Prenda() {
       [{ transform: 'rotate(-6deg)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'rotate(1deg)' }, { transform: 'rotate(0)' }],
       { duration: 1800, easing: 'ease-out' },
     );
+  }, [r]);
+
+  // En el celular, cuando los botones de compra salen de la pantalla, aparece una barra fija abajo.
+  useEffect(() => {
+    const el = acciones.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVerBarra(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
   }, [r]);
 
   if (error) {
@@ -98,7 +109,7 @@ export default function Prenda() {
           <h1>{p.titulo}</h1>
           <p className="ficha-precio">{bs(p.precio)}</p>
 
-          <div className="ficha-acciones">
+          <div className="ficha-acciones" ref={acciones}>
             <button type="button" className="boton boton-tinta grande" disabled={!disponible || tiene(p._id)} onClick={() => agregar(p)}>
               {tiene(p._id) ? 'Ya está en tu bolsa' : disponible ? 'Llevar a la bolsa' : 'Reservada por ahora'}
             </button>
@@ -127,6 +138,16 @@ export default function Prenda() {
           <p className="ficha-desc">{p.descripcion}</p>
         </div>
       </article>
+
+      <div className={`barra-compra${verBarra ? ' visible' : ''}`} aria-hidden={!verBarra}>
+        <div className="barra-compra-dato">
+          <span className="barra-compra-titulo">{p.titulo}</span>
+          <span className="barra-compra-precio">{bs(p.precio)}</span>
+        </div>
+        <button type="button" className="boton boton-tinta" tabIndex={verBarra ? 0 : -1} disabled={!disponible || tiene(p._id)} onClick={() => agregar(p)}>
+          {tiene(p._id) ? 'En tu bolsa' : disponible ? 'Llevar a la bolsa' : 'Reservada'}
+        </button>
+      </div>
 
       {r.relacionadas.length > 0 && (
         <section className="bloque" aria-labelledby="t-rel">

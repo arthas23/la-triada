@@ -11,6 +11,7 @@ export default function Inventario({ usuario }) {
   const [q, setQ] = useState('');
   const [filtro, setFiltro] = useState('');
   const [editando, setEditando] = useState(null);
+  const [nuevaId, setNuevaId] = useState(null);
   const [avisos, setAvisos] = useState({});
   const admin = usuario.rol === 'admin';
 
@@ -42,7 +43,20 @@ export default function Inventario({ usuario }) {
   async function nueva() {
     const r = await api('/admin/productos', { metodo: 'POST', cuerpo: { titulo: 'Prenda nueva' } });
     setLista((xs) => [r.producto, ...xs]);
+    setNuevaId(r.producto._id);
     setEditando(r.producto);
+  }
+
+  // Si se cierra una prenda recién creada sin guardarla, no queda un borrador vacío.
+  async function cerrarEditor() {
+    const id = nuevaId;
+    setEditando(null);
+    setNuevaId(null);
+    if (!id) return;
+    try {
+      await api(`/admin/productos/${id}`, { metodo: 'DELETE' });
+      setLista((xs) => xs.filter((x) => x._id !== id));
+    } catch { /* ya tenía foto o datos: se queda como borrador */ }
   }
 
   return (
@@ -112,8 +126,8 @@ export default function Inventario({ usuario }) {
       {editando && (
         <Editor
           p={editando} tax={tax} admin={admin}
-          onCerrar={() => setEditando(null)}
-          onGuardado={(np) => { setLista((xs) => xs.map((x) => (x._id === np._id ? np : x))); setEditando(null); }}
+          onCerrar={cerrarEditor}
+          onGuardado={(np) => { setLista((xs) => xs.map((x) => (x._id === np._id ? np : x))); setEditando(null); setNuevaId(null); }}
         />
       )}
     </>

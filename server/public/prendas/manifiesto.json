@@ -1,0 +1,442 @@
+{
+ "01-blusa-tejida-a-rayas": {
+  "w": 736,
+  "h": 1087,
+  "fondo": "#F2E4D7"
+ },
+ "02-saco-de-tweed": {
+  "w": 867,
+  "h": 1085,
+  "fondo": "#F2E4D7"
+ },
+ "03-chompa-roja-de-punto": {
+  "w": 757,
+  "h": 1086,
+  "fondo": "#F3DADE"
+ },
+ "04-chompa-fucsia-cuello-alto": {
+  "w": 748,
+  "h": 1088,
+  "fondo": "#F2DAED"
+ },
+ "04-polera-fucsia-cuello-alto": {
+  "w": 748,
+  "h": 1091,
+  "fondo": "#F1DAEC"
+ },
+ "05-chaqueta-escocesa-con-chiporro": {
+  "w": 774,
+  "h": 1091,
+  "fondo": "#F2E4D7"
+ },
+ "06-chaqueta-de-peluche-con-forro-estampado": {
+  "w": 754,
+  "h": 1091,
+  "fondo": "#F2E5D7"
+ },
+ "07-vestido-marron-con-falda-estampada": {
+  "w": 423,
+  "h": 1085,
+  "fondo": "#F3E2DA"
+ },
+ "08-saco-gris-de-lana": {
+  "w": 806,
+  "h": 1086,
+  "fondo": "#D9E5F1"
+ },
+ "09-saco-tejido-beige": {
+  "w": 817,
+  "h": 1077,
+  "fondo": "#F2E4D7"
+ },
+ "10-chaqueta-de-cuero-con-chiporro": {
+  "w": 856,
+  "h": 1086,
+  "fondo": "#F2E4D7"
+ },
+ "11-chaqueta-de-pano-gris": {
+  "w": 686,
+  "h": 1087,
+  "fondo": "#F2E4D7"
+ },
+ "12-chaqueta-de-peluche-negra": {
+  "w": 802,
+  "h": 1087,
+  "fondo": "#F2E4D7"
+ },
+ "13-abrigo-de-peluche-gris-perla": {
+  "w": 767,
+  "h": 1087,
+  "fondo": "#A4B0BC"
+ },
+ "14-chaqueta-bomber-de-lentejuelas": {
+  "w": 692,
+  "h": 1083,
+  "fondo": "#F2E4D7"
+ },
+ "15-enterizo-azul-marino-cruzado": {
+  "w": 602,
+  "h": 1091,
+  "fondo": "#DAE1F3"
+ },
+ "16-chaqueta-jean-corta": {
+  "w": 745,
+  "h": 1091,
+  "fondo": "#DBE4F3"
+ },
+ "17-polera-lila": {
+  "w": 721,
+  "h": 1085,
+  "fondo": "#F2DAED"
+ },
+ "18-polera-gris-playmore": {
+  "w": 748,
+  "h": 1091,
+  "fondo": "#F2E5D7"
+ },
+ "19-polera-negra-cancun": {
+  "w": 754,
+  "h": 1087,
+  "fondo": "#F2E5D7"
+ },
+ "20-polera-gris-jaspeada": {
+  "w": 866,
+  "h": 1084,
+  "fondo": "#92A3B8"
+ },
+ "21-short-beige-de-vestir": {
+  "w": 900,
+  "h": 1056,
+  "fondo": "#F2E4D7"
+ },
+ "22-polera-rick-and-morty": {
+  "w": 742,
+  "h": 1087,
+  "fondo": "#DAE1F1"
+ },
+ "23-falda-short-negra-con-encaje": {
+  "w": 900,
+  "h": 991,
+  "fondo": "#D9DEF2"
+ },
+ "24-short-negro-con-cierres": {
+  "w": 611,
+  "h": 1054,
+  "fondo": "#F2E4D7"
+ },
+ "25-falda-short-blanca-texturizada": {
+  "w": 560,
+  "h": 1053,
+  "fondo": "#A4B0BC"
+ },
+ "26-falda-escocesa-con-cadena": {
+  "w": 683,
+  "h": 1054,
+  "fondo": "#F2E5D7"
+ },
+ "27-short-moldeador-naranja": {
+  "w": 900,
+  "h": 749,
+  "fondo": "#F2E3DA"
+ },
+ "28-falda-tubo-negra": {
+  "w": 798,
+  "h": 1083,
+  "fondo": "#DAE3F2"
+ },
+ "29-calza-ajustadora-tie-dye": {
+  "w": 900,
+  "h": 940,
+  "fondo": "#ACB8CC"
+ },
+ "30-calza-corta-negra": {
+  "w": 900,
+  "h": 773,
+  "fondo": "#F2E5D7"
+ },
+ "31-short-floral": {
+  "w": 900,
+  "h": 1019,
+  "fondo": "#F2E4D7"
+ },
+ "32-short-jean-floral": {
+  "w": 900,
+  "h": 715,
+  "fondo": "#DAE6F2"
+ },
+ "33-short-jean-blanco": {
+  "w": 900,
+  "h": 991,
+  "fondo": "#A4B0BC"
+ },
+ "34-short-jean-desgastado": {
+  "w": 900,
+  "h": 713,
+  "fondo": "#DAE6F2"
+ },
+ "35-top-rojo-drapeado": {
+  "w": 881,
+  "h": 1086,
+  "fondo": "#F2DADF"
+ },
+ "36-polera-animal-print-con-tul": {
+  "w": 817,
+  "h": 1087,
+  "fondo": "#A4B0BC"
+ },
+ "37-polera-de-lentejuelas-a-rayas": {
+  "w": 900,
+  "h": 1082,
+  "fondo": "#F2E5D7"
+ },
+ "38-top-corto-de-cuero-sintetico": {
+  "w": 900,
+  "h": 938,
+  "fondo": "#DAE1F1"
+ },
+ "39-top-negro-de-encaje": {
+  "w": 815,
+  "h": 1081,
+  "fondo": "#F2E4D7"
+ },
+ "40-blusa-estampada-con-amarre": {
+  "w": 668,
+  "h": 1087,
+  "fondo": "#DAE3F2"
+ },
+ "41-body-a-rayas": {
+  "w": 655,
+  "h": 1086,
+  "fondo": "#F1E8D9"
+ },
+ "42-blusa-floral": {
+  "w": 689,
+  "h": 1084,
+  "fondo": "#F2E5D7"
+ },
+ "43-blusa-tropical": {
+  "w": 654,
+  "h": 1087,
+  "fondo": "#E4F2D9"
+ },
+ "44-blusa-gris-con-volados": {
+  "w": 684,
+  "h": 1087,
+  "fondo": "#A4B0BC"
+ },
+ "gemini-generated-image-1glppb1glppb1glp-1": {
+  "w": 670,
+  "h": 1064,
+  "fondo": "#EFE3D3"
+ },
+ "gemini-generated-image-1glppb1glppb1glp-2": {
+  "w": 900,
+  "h": 966,
+  "fondo": "#F0E3D3"
+ },
+ "gemini-generated-image-1glppb1glppb1glp-3": {
+  "w": 900,
+  "h": 951,
+  "fondo": "#F0E3D3"
+ },
+ "gemini-generated-image-1glppb1glppb1glp": {
+  "w": 859,
+  "h": 1065,
+  "fondo": "#F0E3D3"
+ },
+ "gemini-generated-image-9od2hg9od2hg9od2": {
+  "w": 636,
+  "h": 1079,
+  "fondo": "#EFE2D2"
+ },
+ "gemini-generated-image-e8qc5pe8qc5pe8qc": {
+  "w": 900,
+  "h": 919,
+  "fondo": "#F1E3D6"
+ },
+ "gemini-generated-image-h9xxjqh9xxjqh9xx": {
+  "w": 849,
+  "h": 1079,
+  "fondo": "#EFE3D3"
+ },
+ "gemini-generated-image-kil50kil50kil50k-1": {
+  "w": 720,
+  "h": 1088,
+  "fondo": "#EFE3D3"
+ },
+ "gemini-generated-image-kil50kil50kil50k-2": {
+  "w": 900,
+  "h": 1071,
+  "fondo": "#F1E3D6"
+ },
+ "gemini-generated-image-kil50kil50kil50k-3": {
+  "w": 803,
+  "h": 1067,
+  "fondo": "#EFE3D3"
+ },
+ "gemini-generated-image-kil50kil50kil50k": {
+  "w": 747,
+  "h": 1083,
+  "fondo": "#EFE3D3"
+ },
+ "gemini-generated-image-owx1fuowx1fuowx1-1": {
+  "w": 783,
+  "h": 1080,
+  "fondo": "#F0E2D5"
+ },
+ "gemini-generated-image-owx1fuowx1fuowx1-2": {
+  "w": 900,
+  "h": 1026,
+  "fondo": "#EFE3D3"
+ },
+ "gemini-generated-image-owx1fuowx1fuowx1": {
+  "w": 900,
+  "h": 997,
+  "fondo": "#F0E3D3"
+ },
+ "prenda-1": {
+  "w": 727,
+  "h": 1064,
+  "fondo": "#EFE6D7"
+ },
+ "prenda-10": {
+  "w": 894,
+  "h": 891,
+  "fondo": "#CED8E2"
+ },
+ "prenda-11": {
+  "w": 890,
+  "h": 962,
+  "fondo": "#DCCDD0"
+ },
+ "prenda-12": {
+  "w": 774,
+  "h": 1062,
+  "fondo": "#F3E8E2"
+ },
+ "prenda-13": {
+  "w": 855,
+  "h": 1062,
+  "fondo": "#E2E8DE"
+ },
+ "prenda-15": {
+  "w": 830,
+  "h": 1062,
+  "fondo": "#F2E4D7"
+ },
+ "prenda-16": {
+  "w": 790,
+  "h": 1063,
+  "fondo": "#E0E5DE"
+ },
+ "prenda-17": {
+  "w": 886,
+  "h": 898,
+  "fondo": "#DECDC3"
+ },
+ "prenda-18": {
+  "w": 725,
+  "h": 1064,
+  "fondo": "#D6CCC2"
+ },
+ "prenda-19": {
+  "w": 872,
+  "h": 1064,
+  "fondo": "#E8E2EE"
+ },
+ "prenda-2": {
+  "w": 676,
+  "h": 1064,
+  "fondo": "#EADDD5"
+ },
+ "prenda-20": {
+  "w": 791,
+  "h": 1064,
+  "fondo": "#EDE4D5"
+ },
+ "prenda-21": {
+  "w": 696,
+  "h": 1065,
+  "fondo": "#F3E4E7"
+ },
+ "prenda-22": {
+  "w": 892,
+  "h": 823,
+  "fondo": "#DEE1E6"
+ },
+ "prenda-23": {
+  "w": 893,
+  "h": 628,
+  "fondo": "#EDDED9"
+ },
+ "prenda-25": {
+  "w": 891,
+  "h": 1053,
+  "fondo": "#DED6E3"
+ },
+ "prenda-27": {
+  "w": 666,
+  "h": 1062,
+  "fondo": "#F1E8D9"
+ },
+ "prenda-28": {
+  "w": 895,
+  "h": 911,
+  "fondo": "#EBD6D1"
+ },
+ "prenda-3": {
+  "w": 620,
+  "h": 1064,
+  "fondo": "#F4ECE1"
+ },
+ "prenda-4": {
+  "w": 709,
+  "h": 1064,
+  "fondo": "#E9E5DC"
+ },
+ "prenda-5": {
+  "w": 863,
+  "h": 944,
+  "fondo": "#D6E0D5"
+ },
+ "prenda-6": {
+  "w": 648,
+  "h": 1064,
+  "fondo": "#DEE3E9"
+ },
+ "prenda-7": {
+  "w": 714,
+  "h": 1070,
+  "fondo": "#F2EADF"
+ },
+ "prenda-8": {
+  "w": 711,
+  "h": 1064,
+  "fondo": "#F2E3E0"
+ },
+ "prenda-9": {
+  "w": 881,
+  "h": 1009,
+  "fondo": "#E8DCCC"
+ },
+ "img-20261205-164131-124": {
+  "w": 1296,
+  "h": 1728,
+  "fondo": "#EDE6DC"
+ },
+ "img-20261205-164140-915": {
+  "w": 1631,
+  "h": 1223,
+  "fondo": "#EDE6DC"
+ },
+ "img-20261205-164227-982": {
+  "w": 1093,
+  "h": 1457,
+  "fondo": "#EDE6DC"
+ },
+ "img-20261205-165137-952": {
+  "w": 1876,
+  "h": 1407,
+  "fondo": "#EDE6DC"
+ }
+}

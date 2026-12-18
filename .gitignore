@@ -1,0 +1,11 @@
+node_modules/
+web/dist/
+.env
+server/.env
+server/ADMIN-ACCESO.txt
+server/public/prendas/_subidas/
+tools/test*/
+tools/recorte.log
+*.log
+.DS_Store
+Thumbs.db

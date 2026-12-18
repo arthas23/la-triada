@@ -376,7 +376,7 @@ cd web && npm run build   # la compilación debe terminar sin errores
 | Entorno | Rama | Tienda | Datos |
 |---|---|---|---|
 | Local | `main` | `http://localhost:4000` (o Vite en `:5173`) | MongoDB local, base `la_triada` |
-| Producción | `main` | Render (servicio web con Docker) | MongoDB Atlas, base `la_triada` |
+| Producción | `main` | [la-triada.onrender.com](https://la-triada.onrender.com) (Render, Docker) | MongoDB Atlas, base `la_triada` |
 
 La tienda entera (página, Core API y fotos) corre como **un solo servicio** con el `Dockerfile`
 de la raíz: compila `web/dist`, instala Node y Python (Pillow, numpy, scipy) para recortar las fotos
@@ -398,7 +398,9 @@ se reinicia con el disco vacío.
 
 En el plan gratis de Render el servicio se duerme tras 15 minutos sin visitas y la primera visita
 tarda cerca de un minuto en despertar. Para una tienda abierta todo el día conviene el plan pagado
-más barato. Cada `git push` a `main` vuelve a desplegar.
+más barato. El servicio se creó desde la URL pública del repositorio, así que después de cada `git push`
+hay que entrar a Render y usar *Manual Deploy → Deploy latest commit* (o conectar la cuenta de GitHub
+en Render para que se despliegue solo).
 
 ## Contribuir
 

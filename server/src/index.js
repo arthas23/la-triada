@@ -2,7 +2,7 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
-import { conectar } from './db.js';
+import { conectar, fotos, col } from './db.js';
 import { login, logout, requiereSesion, yo } from './auth.js';
 import publicas from './rutas-publicas.js';
 import adminRutas from './rutas-admin.js';
@@ -72,6 +72,15 @@ app.get('/api/health', (_req, res) => res.json({ ok: true }));
 app.use('/api', (_req, res) => res.status(404).json({ error: { codigo: 'NO_EXISTE', mensaje: 'Ruta no encontrada.' } }));
 
 app.use('/prendas', express.static(config.dirFotos, { maxAge: '7d', immutable: true }));
+// Si la foto no está en el disco (servidor nuevo), se busca en la base.
+app.get('/prendas/:archivo', async (req, res, next) => {
+  const nombre = req.params.archivo;
+  if (!/^[a-z0-9-]+\.webp$/.test(nombre)) return next();
+  const f = await col('fotos.files').findOne({ filename: nombre }, { sort: { uploadDate: -1 } });
+  if (!f) return next();
+  res.set({ 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800, immutable' });
+  fotos().openDownloadStream(f._id).on('error', next).pipe(res);
+});
 
 if (fs.existsSync(config.dirWeb)) {
   app.use(express.static(config.dirWeb, { maxAge: '1h', index: false }));

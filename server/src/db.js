@@ -1,4 +1,4 @@
-import { MongoClient } from 'mongodb';
+import { MongoClient, GridFSBucket } from 'mongodb';
 import { config } from './config.js';
 
 const cliente = new MongoClient(config.mongoUri);
@@ -12,6 +12,10 @@ export async function conectar() {
 }
 
 export const col = (nombre) => db.collection(nombre);
+
+// Fotos subidas desde el panel: se guardan en la base para que no se pierdan
+// en servidores con disco temporal (Render, Railway...).
+export const fotos = () => new GridFSBucket(db, { bucketName: 'fotos' });
 
 async function crearIndices() {
   const p = col('products');

@@ -1,0 +1,22 @@
+# Blueprint de Render: crea la tienda como un servicio web con Docker.
+# MONGODB_URI se pega a mano en Render (no se guarda en el repositorio).
+services:
+  - type: web
+    name: la-triada
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: la_triada
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: RESERVA_MINUTOS
+        value: "30"

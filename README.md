@@ -213,6 +213,7 @@ cambia desde **Panel → Página y redes**.
 | `npm run dev` | `server/` | Core API con recarga (`node --watch`) |
 | `npm run seed` | `server/` | Índices, percheros, tipos, prendas, sitio y primer administrador |
 | `npm run seed -- --reset` | `server/` | Borra prendas, percheros y tipos y los vuelve a cargar |
+| `npm run migrar` | `server/` | Copia la base local (prendas, pedidos, panel, fotos subidas) a MongoDB Atlas; pide la dirección sin mostrarla |
 | `npm run dev` | `web/` | Servidor de desarrollo de Vite en `:5173` |
 | `npm run build` | `web/` | Build de producción en `web/dist` |
 | `npm run preview` | `web/` | Sirve el build para revisarlo |
@@ -375,11 +376,29 @@ cd web && npm run build   # la compilación debe terminar sin errores
 | Entorno | Rama | Tienda | Datos |
 |---|---|---|---|
 | Local | `main` | `http://localhost:4000` (o Vite en `:5173`) | MongoDB local, base `la_triada` |
-| Producción | — | Por definir | Por definir (por ejemplo MongoDB Atlas) |
+| Producción | `main` | Render (servicio web con Docker) | MongoDB Atlas, base `la_triada` |
 
-Para publicarla en internet hace falta un servidor de Node que corra `server/` (con `web/dist`
-compilado) y una base de MongoDB accesible desde ese servidor. Las fotos se sirven desde
-`server/public/prendas`.
+La tienda entera (página, Core API y fotos) corre como **un solo servicio** con el `Dockerfile`
+de la raíz: compila `web/dist`, instala Node y Python (Pillow, numpy, scipy) para recortar las fotos
+nuevas, y arranca `server/`. Las fotos del catálogo vienen en el repositorio; las que se suben desde el
+panel se guardan también en MongoDB (GridFS, colección `fotos`), así no se pierden cuando el servidor
+se reinicia con el disco vacío.
+
+### Publicar en Render + MongoDB Atlas
+
+1. **Atlas:** crea un clúster gratis (M0), un usuario de base de datos y, en *Network Access*,
+   permite `0.0.0.0/0` (Render no tiene IP fija en el plan gratis). Copia la dirección
+   `mongodb+srv://...`.
+2. **Pasar los datos:** en `server/` corre `npm run migrar` y pega esa dirección cuando la pida.
+   Copia prendas, pedidos, el usuario del panel y las fotos subidas.
+3. **Render:** *New → Blueprint*, elige este repositorio; `render.yaml` crea el servicio
+   `la-triada`. Pega `MONGODB_URI` cuando Render la pida. `SESSION_SECRET` se genera solo.
+4. Al terminar el despliegue, la tienda queda en `https://la-triada.onrender.com` (o el nombre que
+   Render asigne) y el panel en `/panel`, con el mismo usuario y contraseña que en local.
+
+En el plan gratis de Render el servicio se duerme tras 15 minutos sin visitas y la primera visita
+tarda cerca de un minuto en despertar. Para una tienda abierta todo el día conviene el plan pagado
+más barato. Cada `git push` a `main` vuelve a desplegar.
 
 ## Contribuir
 

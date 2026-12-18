@@ -4,7 +4,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { col, siguiente } from './db.js';
+import { col, siguiente, fotos } from './db.js';
+import { createReadStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
 import { config } from './config.js';
 import { requiereSesion } from './auth.js';
 import { cambiarEstado, extenderReserva } from './pedidos.js';
@@ -169,6 +171,11 @@ r.post('/productos/:id/foto', inventario, async (req, res) => {
   try {
     await ejecutar(config.python, [config.recortador, tmpDir, config.dirFotos, path.basename(original)], { timeout: 120000 });
     const slugArchivo = slugify(base);
+    for (const nombre of [`${slugArchivo}.webp`, `${slugArchivo}-sm.webp`, `${slugArchivo}-ficha.webp`]) {
+      const ruta = path.join(config.dirFotos, nombre);
+      if (!(await fs.stat(ruta).catch(() => null))) continue;
+      await pipeline(createReadStream(ruta), fotos().openUploadStream(nombre, { contentType: 'image/webp' }));
+    }
     const imagenes = {
       colgada: `/prendas/${slugArchivo}.webp`,
       colgada_sm: `/prendas/${slugArchivo}-sm.webp`,

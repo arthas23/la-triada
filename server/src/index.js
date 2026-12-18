@@ -12,15 +12,42 @@ await conectar();
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '16mb' }));
+if (config.trustProxy) app.set('trust proxy', config.trustProxy);
+
+// Cabeceras de seguridad. La tienda solo carga recursos propios y las fuentes de Google.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Content-Security-Policy', CSP);
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  if (config.cookieSegura) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   next();
 });
 
+// Solo la subida de fotos del panel admite cuerpos grandes.
+app.use('/api/admin/productos/:id/foto', express.json({ limit: '16mb' }));
+app.use(express.json({ limit: '100kb' }));
+
 // límite simple de peticiones para login y pedidos
 const visitas = new Map();
+setInterval(() => {
+  const corte = Date.now() - 10 * 60000;
+  for (const [k, v] of visitas) if (!v.length || v[v.length - 1] < corte) visitas.delete(k);
+}, 5 * 60000).unref();
 function limite(max, ventanaMs) {
   return (req, res, next) => {
     const clave = `${req.path}|${req.ip}`;
@@ -37,6 +64,8 @@ app.post('/api/auth/login', limite(20, 60000), login);
 app.post('/api/auth/logout', logout);
 app.get('/api/auth/yo', requiereSesion(), yo);
 app.post('/api/pedidos', limite(10, 60000));
+app.post('/api/eventos', limite(60, 60000));
+app.post('/api/productos/disponibilidad', limite(60, 60000));
 app.use('/api', publicas);
 app.use('/api/admin', adminRutas);
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
@@ -50,6 +79,8 @@ if (fs.existsSync(config.dirWeb)) {
 }
 
 app.use((err, _req, res, _next) => {
+  if (err.type === 'entity.too.large') return res.status(413).json({ error: { codigo: 'PESADO', mensaje: 'La petición es demasiado grande.' } });
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ error: { codigo: 'JSON', mensaje: 'Datos mal formados.' } });
   console.error(err);
   res.status(500).json({ error: { codigo: 'INTERNO', mensaje: 'Algo salió mal. Intenta de nuevo.' } });
 });

@@ -19,6 +19,18 @@ const TRANSICIONES = {
 
 export const soloDigitos = (s) => String(s || '').replace(/\D/g, '');
 
+export function normalizarTelefono(tel) {
+  const d = soloDigitos(tel);
+  return d.length === 8 ? `591${d}` : d;
+}
+
+// Un pedido repetido (misma Idempotency-Key) solo se devuelve a quien lo hizo: mismo teléfono.
+async function repetidoDe(previo, telefono) {
+  const cliente = await col('customers').findOne({ _id: previo.cliente_id }, { projection: { telefono: 1 } });
+  if (cliente?.telefono !== normalizarTelefono(telefono)) throw new ConflictoError([]);
+  return { pedido: previo, repetido: true };
+}
+
 export function telefonoValido(tel) {
   const d = soloDigitos(tel);
   // Bolivia: 8 dígitos (móvil empieza en 6 o 7), con o sin 591 delante
@@ -51,7 +63,7 @@ export function enlaceWhatsApp(numero, texto) {
 export async function crearPedido({ nombre, telefono, ids, utm, idempotencyKey }) {
   if (idempotencyKey) {
     const previo = await col('orders').findOne({ idempotency_key: idempotencyKey });
-    if (previo) return { pedido: previo, repetido: true };
+    if (previo) return repetidoDe(previo, telefono);
   }
   const ahora = new Date();
   const hasta = new Date(ahora.getTime() + config.reservaMinutos * 60000);
@@ -83,8 +95,7 @@ export async function crearPedido({ nombre, telefono, ids, utm, idempotencyKey }
     throw new ConflictoError(fallidas);
   }
 
-  let tel = soloDigitos(telefono);
-  if (tel.length === 8) tel = `591${tel}`;
+  const tel = normalizarTelefono(telefono);
   const cliente = await col('customers').findOneAndUpdate(
     { telefono: tel },
     {
@@ -129,7 +140,7 @@ export async function crearPedido({ nombre, telefono, ids, utm, idempotencyKey }
     await liberar(ordenId);
     if (e.code === 11000 && idempotencyKey) {
       const previo = await col('orders').findOne({ idempotency_key: idempotencyKey });
-      if (previo) return { pedido: previo, repetido: true };
+      if (previo) return repetidoDe(previo, telefono);
     }
     throw e;
   }

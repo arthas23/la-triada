@@ -71,8 +71,8 @@ r.get('/resumen', admin, async (req, res) => {
 r.get('/productos', inventario, async (req, res) => {
   const filtro = {};
   if (req.query.q) filtro.$text = { $search: String(req.query.q).slice(0, 80) };
-  if (req.query.estado) filtro.estado_stock = req.query.estado;
-  if (req.query.publicacion) filtro.estado_publicacion = req.query.publicacion;
+  if (req.query.estado) filtro.estado_stock = String(req.query.estado);
+  if (req.query.publicacion) filtro.estado_publicacion = String(req.query.publicacion);
   const proj = req.usuario.rol === 'admin' ? {} : { costo: 0 };
   const productos = await col('products').find(filtro, { projection: proj }).sort({ orden: 1 }).toArray();
   res.json({ productos });
@@ -94,14 +94,29 @@ function validar(body, rol) {
   }
   if ('estado_stock' in set && !['disponible', 'vendida'].includes(set.estado_stock)) delete set.estado_stock;
   if ('publicar_en' in set) set.publicar_en = set.publicar_en ? new Date(set.publicar_en) : null;
-  if (set.destacado) {
+  if (set.destacado && typeof set.destacado === 'object') {
     set.destacado = {
       desde: new Date(set.destacado.desde || Date.now()),
       hasta: new Date(set.destacado.hasta || Date.now() + 14 * 864e5),
       orden: Number(set.destacado.orden) || 1,
     };
   }
-  if (set.titulo) set.titulo = String(set.titulo).trim().slice(0, 120);
+  if ('titulo' in set) set.titulo = String(set.titulo || '').trim().slice(0, 120);
+  for (const k of ['descripcion', 'marca', 'estilo', 'tipo']) {
+    if (k in set) set[k] = String(set[k] ?? '').trim().slice(0, k === 'descripcion' ? 1000 : 60);
+  }
+  if ('orden' in set) set.orden = Number(set.orden) || 0;
+  if ('medidas_cm' in set) {
+    // solo medidas con nombre de letras (sin $ ni puntos) y valor numérico
+    const m = set.medidas_cm && typeof set.medidas_cm === 'object' ? set.medidas_cm : {};
+    set.medidas_cm = Object.fromEntries(Object.entries(m)
+      .filter(([k, v]) => /^\p{L}[\p{L} _-]{0,29}$/u.test(k) && v !== '' && Number.isFinite(Number(v)))
+      .slice(0, 12)
+      .map(([k, v]) => [k, Number(v)]));
+  }
+  if ('destacado' in set && (!set.destacado || typeof set.destacado !== 'object')) set.destacado = null;
+  for (const k of ['publicar_en']) if (set[k] && Number.isNaN(set[k].getTime())) set[k] = null;
+  if (set.destacado && [set.destacado.desde, set.destacado.hasta].some((d) => Number.isNaN(d.getTime()))) set.destacado = null;
   return set;
 }
 
@@ -171,7 +186,7 @@ r.post('/productos/:id/foto', inventario, async (req, res) => {
 
 // ---------- Pedidos ----------
 r.get('/pedidos', admin, async (req, res) => {
-  const filtro = req.query.estado ? { estado_flujo: req.query.estado } : {};
+  const filtro = req.query.estado ? { estado_flujo: String(req.query.estado) } : {};
   const pedidos = await col('orders').aggregate([
     { $match: filtro },
     { $sort: { createdAt: -1 } },
@@ -226,7 +241,7 @@ r.put('/sitio', admin, async (req, res) => {
 });
 
 r.patch('/estilos/:slug', admin, async (req, res) => {
-  const set = {};
+  const set = { updatedAt: new Date() };
   for (const k of ['nombre', 'bajada', 'descripcion']) if (k in (req.body || {})) set[k] = String(req.body[k]).slice(0, 240);
   if ('activo' in (req.body || {})) set.activo = Boolean(req.body.activo);
   await col('styles').updateOne({ slug: req.params.slug }, { $set: set });

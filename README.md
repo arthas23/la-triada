@@ -18,6 +18,7 @@ Este repositorio reúne la **tienda web** (React), el **Core API** (Express 5) y
 - [Variables de entorno](#variables-de-entorno)
 - [Scripts](#scripts)
 - [Estado del Core API](#estado-del-core-api)
+- [Seguridad](#seguridad)
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Datos semilla](#datos-semilla)
 - [Fotos de las prendas](#fotos-de-las-prendas)
@@ -93,7 +94,7 @@ Reglas de negocio que respeta el sistema:
 | Tipografías | Fraunces (títulos) y Bricolage Grotesque (texto), de Google Fonts |
 | Build | Vite 8 con `@vitejs/plugin-react` |
 | Core API | Node.js 24, Express 5 (ESM) |
-| Base de datos | MongoDB 9 local, driver oficial `mongodb` 6 |
+| Base de datos | MongoDB 9 local, driver oficial `mongodb` 7 |
 | Contraseñas y sesión | `scrypt` de Node con sal por usuario; cookie `httpOnly` firmada con HMAC |
 | Fotos | Python 3 con Pillow, NumPy y SciPy; salida en WebP |
 | Animación | Web Animations API (balanceo de las prendas) y transiciones CSS |
@@ -198,6 +199,8 @@ Todas tienen valor por defecto salvo `SESSION_SECRET`, que el servidor genera la
 | `LOGIN_MAX_INTENTOS`, `LOGIN_BLOQUEO_MIN` | Intentos fallidos antes del bloqueo (5) y minutos de bloqueo (15) |
 | `CURRENCY_CODE` | Moneda ISO 4217 (`BOB`) |
 | `PYTHON` | Ejecutable de Python para recortar fotos subidas desde el panel (`python`) |
+| `COOKIE_SECURE` | `true` en producción con HTTPS: la cookie del panel solo viaja cifrada y se activa HSTS (`false`) |
+| `TRUST_PROXY` | Saltos de proxy confiables para leer la IP real en los límites por IP; `1` detrás de un proxy (`0`) |
 
 El número de WhatsApp de la tienda no es una variable: se guarda en la base (`site_content`) y se
 cambia desde **Panel → Página y redes**.
@@ -237,6 +240,28 @@ Las contraseñas exigen 12 caracteres como mínimo, con mayúsculas y minúscula
 
 **Pendiente respecto del PRD de referencia:** colecciones, asistente con IA, pronóstico de ventas,
 documentos de finanzas, importación CSV y recuperación de contraseña por correo.
+
+## Seguridad
+
+- **Secretos fuera del repositorio:** `server/.env` y `server/ADMIN-ACCESO.txt` están en `.gitignore`;
+  el historial no contiene contraseñas, secretos ni correos personales.
+- **Contraseñas:** `scrypt` con sal por usuario y comparación en tiempo constante. Un correo que no
+  existe tarda lo mismo que uno que sí, para no revelar qué cuentas existen.
+- **Sesión:** cookie `httpOnly`, `SameSite=Strict` y, en producción, `Secure`, firmada con HMAC y con
+  vencimiento de 8 horas. El rol se lee de la base en cada petición: desactivar un usuario
+  (`activo: false`) o subir su `sesion_version` cierra sus sesiones al instante.
+- **Bloqueo y límites:** 5 intentos fallidos bloquean el acceso 15 minutos; login, pedidos, eventos y
+  disponibilidad tienen límite de peticiones por IP.
+- **Entradas:** cuerpos JSON de 100 KB como máximo (16 MB solo para subir fotos desde el panel);
+  los campos se validan por tipo, así un objeto como `{"$ne": null}` nunca llega a una consulta;
+  las medidas y fechas del panel se limpian antes de guardarse.
+- **Cabeceras:** `Content-Security-Policy` (solo recursos propios y las fuentes de Google),
+  `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y,
+  con `COOKIE_SECURE=true`, `Strict-Transport-Security`.
+- **Datos públicos:** el API público no devuelve el costo, las reservas ni el número de WhatsApp de
+  la tienda. Un pedido repetido con la misma `Idempotency-Key` solo se devuelve al mismo teléfono.
+- **Fotos:** se guardan como WebP nuevos, sin metadatos EXIF; el recorte corre con `execFile`, sin shell.
+- **Dependencias:** `npm audit` sin vulnerabilidades conocidas en `server/` y `web/`.
 
 ## Estructura del repositorio
 
@@ -301,6 +326,9 @@ primera versión:
 - Datos inválidos (`400` con el detalle de cada campo) y el costo ausente en el API público.
 - Panel: `401` sin sesión, transición inválida (`409`), cancelar libera las prendas y el bloqueo
   tras 5 intentos (`429`).
+- Seguridad: cookie falsificada (`401`), inyección en el login (`400`), cuerpo de más de 100 KB
+  (`413`), JSON mal formado (`400`), reuso de `Idempotency-Key` con otro teléfono (`409`) y
+  medidas con claves `$` descartadas.
 - La tienda en escritorio (1366 px) y en celular (375 px).
 
 ```bash

@@ -36,6 +36,9 @@ export const config = {
   dirFotos: path.join(RAIZ, 'public', 'prendas'),
   dirWeb: path.resolve(RAIZ, '..', 'web', 'dist'),
   python: env.PYTHON || 'python',
+  // En producción (HTTPS): COOKIE_SECURE=true y TRUST_PROXY=1 si hay un proxy delante.
+  cookieSegura: env.COOKIE_SECURE === 'true',
+  trustProxy: Number(env.TRUST_PROXY || 0),
   recortador: path.resolve(RAIZ, '..', 'tools', 'recortar.py'),
 };
 

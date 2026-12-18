@@ -95,13 +95,14 @@ r.get('/archivo', async (_req, res) => {
 });
 
 r.post('/productos/disponibilidad', async (req, res) => {
-  const ids = (req.body?.ids || []).filter((id) => ObjectId.isValid(id)).slice(0, 50);
+  const pedidos = Array.isArray(req.body?.ids) ? req.body.ids.slice(0, 50).map(String) : [];
+  const ids = pedidos.filter((id) => ObjectId.isValid(id));
   const docs = await col('products')
     .find({ _id: { $in: ids.map((i) => new ObjectId(i)) } }, { projection: { ...PUBLICO, reservado_hasta: 1, estado_publicacion: 1 } })
     .toArray();
   const porId = new Map(docs.map((d) => [String(d._id), vigenteAhora(d)]));
   const disponibles = [], no_disponibles = [];
-  for (const id of req.body?.ids || []) {
+  for (const id of pedidos) {
     const d = porId.get(String(id));
     if (d && d.estado_publicacion === 'publicada' && d.estado_stock === 'disponible') disponibles.push(limpiar(d));
     else no_disponibles.push({ _id: id, titulo: d?.titulo || 'Una prenda', estado: d?.estado_stock || 'retirada' });
@@ -112,7 +113,7 @@ r.post('/productos/disponibilidad', async (req, res) => {
 r.post('/pedidos', async (req, res) => {
   const { nombre, telefono, consentimiento, ids, utm } = req.body || {};
   const detalles = {};
-  if (!nombre || String(nombre).trim().length < 2) detalles.nombre = 'Escribe tu nombre.';
+  if (typeof nombre !== 'string' || nombre.trim().length < 2) detalles.nombre = 'Escribe tu nombre.';
   if (!telefonoValido(telefono)) detalles.telefono = 'Revisa tu número de WhatsApp (8 dígitos).';
   if (consentimiento !== true) detalles.consentimiento = 'Necesitamos tu permiso para guardar estos datos.';
   if (!Array.isArray(ids) || !ids.length || ids.length > 20) detalles.ids = 'Tu bolsa está vacía.';
@@ -130,7 +131,7 @@ r.post('/pedidos', async (req, res) => {
     : null;
   try {
     const { pedido, repetido } = await crearPedido({
-      nombre: String(nombre).slice(0, 80), telefono, ids, utm: limpioUtm,
+      nombre: nombre.trim().slice(0, 80), telefono, ids: ids.map(String), utm: limpioUtm,
       idempotencyKey: req.get('Idempotency-Key')?.slice(0, 80),
     });
     res.status(repetido ? 200 : 201).json({
@@ -152,6 +153,7 @@ r.post('/pedidos', async (req, res) => {
 
 r.post('/eventos', async (req, res) => {
   const { tipo, datos } = req.body || {};
+  if (datos && (typeof datos !== 'object' || Array.isArray(datos))) return res.status(204).end();
   const permitidos = ['view_item_list', 'select_item', 'view_item', 'add_to_cart', 'begin_checkout'];
   const texto = JSON.stringify(datos || {});
   if (permitidos.includes(tipo) && texto.length < 2000) {

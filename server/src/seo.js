@@ -9,6 +9,9 @@ import { config } from './config.js';
 const NOMBRE = 'LA TRIADA';
 const DESCRIPCION = 'Ropa con historia en Santa Cruz de la Sierra: piezas únicas elegidas una por una, colgadas en cinco percheros. Arma tu bolsa y pide por WhatsApp.';
 
+// Código público de Google Search Console (queda visible en el HTML; no es un secreto).
+const VERIFICACION_GOOGLE = process.env.GOOGLE_SITE_VERIFICATION || 'Ez_alY_0Aduhi1tECMBork_J2RQe6v9bHML3MqNMQN8';
+
 const r = Router();
 
 const base = (req) => (process.env.SITIO_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
@@ -143,7 +146,7 @@ export async function paginaHtml(req) {
     `<meta property="og:image" content="${esc(imagen)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     // código de Google Search Console (variable GOOGLE_SITE_VERIFICATION en Render)
-    process.env.GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_SITE_VERIFICATION)}" />` : '',
+    `<meta name="google-site-verification" content="${esc(VERIFICACION_GOOGLE)}" />`,
     ...datos.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`),
   ].filter(Boolean).join('\n    ');
 

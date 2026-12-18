@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 /**
  * Una prenda colgada de un riel. El punto (0, 0) del recuadro es donde toca el riel:
  * de ahí cuelga la prenda y desde ahí se balancea.
@@ -23,11 +25,22 @@ const ANCHO_CM = {
 };
 // una percha de plástico mide unos 42 cm: si la foto la trae, la prenda no se ve más angosta
 const PERCHA_CM = 42;
+// si una foto no llega (conexión lenta o corte), se reintenta antes de rendirse
+const REINTENTOS = 3;
+
+const conIntento = (url, n) => (!url || !n ? url : `${url}${url.includes('?') ? '&' : '?'}r=${n}`);
 
 export default function Colgado({ p, ref, grande = false, alt = '', carga = 'lazy', sizes, escala = false }) {
   const img = p.imagenes || {};
   const c = img.colgado || { tipo: 'gancho', ax: 0.5, ay: 0 };
   const ar = (img.ancho && img.alto) ? img.ancho / img.alto : 0.8;
+  const [intento, setIntento] = useState(0);
+  const [falla, setFalla] = useState(false);
+  useEffect(() => { setIntento(0); setFalla(false); }, [img.colgada]);
+  const fallo = () => {
+    if (intento >= REINTENTOS) return setFalla(true);
+    setTimeout(() => setIntento((n) => n + 1), 800 * (intento + 1));
+  };
   const estilo = {
     '--ar': ar,
     '--ax': c.ax,
@@ -50,9 +63,13 @@ export default function Colgado({ p, ref, grande = false, alt = '', carga = 'laz
           </>
         )}
         {c.brazos && <Brazos c={c} ar={ar} />}
+        {falla ? (
+          <Silueta alt={alt} onReintentar={() => { setFalla(false); setIntento(REINTENTOS + 1); }} />
+        ) : (
         <img
-          src={grande ? img.colgada : img.colgada_sm}
-          srcSet={`${img.colgada_sm} 420w, ${img.colgada} 900w`}
+          key={intento}
+          src={conIntento(grande ? img.colgada : img.colgada_sm, intento)}
+          srcSet={`${conIntento(img.colgada_sm, intento)} 420w, ${conIntento(img.colgada, intento)} 900w`}
           sizes={grande ? '(max-width: 900px) 90vw, 560px' : sizes}
           fetchPriority={grande ? 'high' : undefined}
           width={img.ancho}
@@ -61,8 +78,24 @@ export default function Colgado({ p, ref, grande = false, alt = '', carga = 'laz
           draggable="false"
           loading={carga}
           decoding="async"
+          onError={fallo}
         />
+        )}
       </span>
+    </span>
+  );
+}
+
+/** Si la foto no carga, la percha no queda vacía: una silueta de prenda y un botón para reintentar. */
+function Silueta({ alt, onReintentar }) {
+  return (
+    <span className="colgado-silueta" role="img" aria-label={alt ? `${alt} (la foto no cargó)` : 'La foto no cargó'}>
+      <svg viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+        <path d="M34 6 L50 14 L66 6 L92 22 L84 46 L74 42 L74 116 L26 116 L26 42 L16 46 L8 22 Z" />
+      </svg>
+      <button type="button" className="colgado-reintentar" onClick={(e) => { e.preventDefault(); e.stopPropagation(); onReintentar(); }}>
+        Ver foto
+      </button>
     </span>
   );
 }
